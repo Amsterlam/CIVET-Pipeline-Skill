@@ -1,0 +1,79 @@
+Atlas,LabelValue,LabelText,MeanThicknessMM,MaskedVertexCount
+AAL,83,"'TPOsup.L'      'Left Temporal pole: superior temporal gyrus'",4.35804677530017,583
+AAL,87,"'TPOmid.L'      'Left Temporal pole: middle temporal gyrus'",4.3002996835443,158
+AAL,84,"'TPOsup.R'      'Right Temporal pole: superior temporal gyrus'",4.15499387195122,656
+AAL,89,"'ITG.L'         'Left Inferior temporal gyrus'",4.1050851521511,953
+AAL,88,"'TPOmid.R'      'Right Temporal pole: middle temporal gyrus'",4.09730502463054,203
+AAL,90,"'ITG.R'         'Right Inferior temporal gyrus'",3.81750882352941,1105
+AAL,55,"'FFG.L'         'Left Fusiform gyrus'",3.80364284009547,838
+AAL,30,"'INS.R'         'Right Insula'",3.77559790746583,951
+AAL,39,"'PHG.L'         'Left Parahippocampal gyrus'",3.76049469539376,673
+AAL,53,"'IOG.L'         'Left Inferior occipital gyrus'",3.75624302658487,489
+AAL,56,"'FFG.R'         'Right Fusiform gyrus'",3.75157017073171,820
+AAL,29,"'INS.L'         'Left Insula'",3.70046561688312,924
+AAL,19,"'SMA.L'         'Left Supplementary motor area'",3.67627092307692,975
+AAL,85,"'MTG.L'         'Left Middle temporal gyrus'",3.61643567857143,2240
+AAL,66,"'ANG.R'         'Right Angular gyrus'",3.57880343582888,748
+AAL,51,"'MOG.L'         'Left Middle occipital gyrus'",3.57577988235294,1785
+AAL,40,"'PHG.R'         'Right Parahippocampal gyrus'",3.55250292168675,664
+AAL,86,"'MTG.R'         'Right Middle temporal gyrus'",3.5456167513702,2007
+AAL,24,"'SFGmed.R'      'Right Superior frontal gyrus, medial'",3.49687828635851,887
+AAL,81,"'STG.L'         'Left Superior temporal gyrus'",3.49683470186336,1610
+AAL,23,"'SFGmed.L'      'Left Superior frontal gyrus, medial'",3.49122394736842,1254
+AAL,62,"'IPL.R'         'Right Inferior parietal, but supramarginal and angular gyri'",3.48360073593074,462
+AAL,35,"'PCG.L'         'Left Posterior cingulate gyrus'",3.4644563670412,267
+AAL,28,"'REC.R'         'Right Gyrus Rectus'",3.45390678776291,523
+AAL,15,"'ORBinf.L'      'Left Inferior frontal gyrus, orbital part'",3.44020183574879,828
+AAL,64,"'SMG.R'         'Right Supramarginal gyrus'",3.4388576349892,926
+AAL,12,"'IFGoperc.R'    'Right Inferior frontal gyrus, opercular part'",3.43336611524164,538
+AAL,82,"'STG.R'         'Right Superior temporal gyrus'",3.42984147891084,1873
+AAL,69,"'PCL.L'         'Left Paracentral lobule'",3.42875443365696,927
+AAL,16,"'ORBinf.R'      'Right Inferior frontal gyrus, orbital part'",3.42352196682464,844
+AAL,54,"'IOG.R'         'Right Inferior occipital gyrus'",3.41744689335394,647
+AAL,3,"'SFGdor.L'      'Left Superior frontal gyrus, dorsolateral'",3.41466128804348,1840
+AAL,25,"'ORBsupmed.L'   'Left Superior frontal gyrus, medial orbital'",3.41049727861771,463
+AAL,20,"'SMA.R'         'Right Supplementary motor area'",3.40849621376812,1104
+AAL,18,"'ROL.R'         'Right Rolandic operculum'",3.40444275985663,558
+AAL,10,"'ORBmid.R'      'Right Middle frontal gyrus orbital part'",3.39833161358811,471
+AAL,26,"'ORBsupmed.R'   'Right Superior frontal gyrus, medial orbital'",3.39576683438155,477
+AAL,4,"'SFGdor.R'      'Right Superior frontal gyrus, dorsolateral'",3.39572055555555,1692
+AAL,52,"'MOG.R'         'Right Middle occipital gyrus'",3.39058261029412,1360
+AAL,65,"'ANG.L'         'Left Angular gyrus'",3.38279079427083,768
+AAL,9,"'ORBmid.L'      'Left Middle frontal gyrus orbital part'",3.37687670761671,407
+AAL,6,"'ORBsup.R'      'Right Supeiror frontal gyrus, orbital part'",3.37136515228426,788
+AAL,36,"'PCG.R'         'Right Posterior cingulate gyrus'",3.36371563909774,266
+AAL,68,"'PCUN.R'        'Right Precuneus'",3.33551226183844,1795
+AAL,13,"'IFGtriang.L'   'Left Inferior frontal gyrus, triangular part'",3.33316395721925,748
+AAL,47,"'LING.L'        'Left Lingual gyrus'",3.31397136298422,697
+AAL,67,"'PCUN.L'        'Left Precuneus'",3.30737549972693,1831
+AAL,59,"'SPG.L'         'Left Superior parietal gyrus'",3.30497338528139,1155
+AAL,14,"'IFGtriang.R'   'Right Inferior frontal gyrus, triangular part'",3.30262061381074,782
+AAL,63,"'SMG.L'         'Left Supramarginal gyrus'",3.29737541364296,689
+AAL,5,"'ORBsup.L'      'Left Supeiror frontal gyrus, orbital part'",3.29273770222743,853
+AAL,7,"'MFG.L'         'Left Middle frontal gyrus'",3.28842162186788,2195
+AAL,8,"'MFG.R'         'Right Middle frontal gyrus'",3.28774477254265,2462
+AAL,33,"'DCG.L'         'Left Median cingulate and paracingulate gyri'",3.28747413439636,878
+AAL,17,"'ROL.L'         'Left Rolandic operculum'",3.27770005464481,549
+AAL,60,"'SPG.R'         'Right Superior parietal gyrus'",3.27679353796446,1238
+AAL,49,"'SOG.L'         'Left Superior occipital gyrus'",3.27537965299685,634
+AAL,2,"'PreCG.R'       'Right Precentral gyrus'",3.26927805995475,1768
+AAL,11,"'IFGoperc.L'    'Left Inferior frontal gyrus, opercular part'",3.26196169741697,542
+AAL,1,"'PreCG.L'       'Left Precentral gyrus'",3.25847464961068,1798
+AAL,79,"'HES.L'         'Left Heschl gyrus'",3.24997041666667,312
+AAL,32,"'ACG.R'         'Right Anterior cingulate and paracingulate gyri'",3.24498481012658,869
+AAL,61,"'IPL.L'         'Left Inferior parietal, but supramarginal and angular gyri'",3.24442484240688,698
+AAL,43,"'CAL.L'         'Left Calcarine fissure and surrounding cortex'",3.24265736447039,1199
+AAL,80,"'HES.R'         'Right Heschl gyrus'",3.23954124137931,290
+AAL,48,"'LING.R'        'Right Lingual gyrus'",3.23645427947598,687
+AAL,27,"'REC.L'         'Left Gyrus Rectus'",3.2292349009009,555
+AAL,50,"'SOG.R'         'Right Superior occipital gyrus'",3.22467245901639,610
+AAL,70,"'PCL.R'         'Right Paracentral lobule'",3.21273690987124,699
+AAL,31,"'ACG.L'         'Left Anterior cingulate and paracingulate gyri'",3.189254375,544
+AAL,34,"'DCG.R'         'Right Median cingulate and paracingulate gyri'",3.17386821958457,1011
+AAL,22,"'OLF.R'         'Right Olfactory Cortex'",3.13726886363636,44
+AAL,21,"'OLF.L'         'Left Olfactory Cortex'",3.09387795180723,83
+AAL,57,"'PoCG.L'        'Left Postcentral gyrus'",3.08617496812386,2196
+AAL,44,"'CAL.R'         'Right Calcarine fissure and surrounding cortex'",3.07579434300341,1172
+AAL,46,"'CUN.R'         'Right Cuneus'",3.04461367098248,1313
+AAL,45,"'CUN.L'         'Left Cuneus'",3.00813711627907,1290
+AAL,58,"'PoCG.R'        'Right Postcentral gyrus'",2.97244619452313,2118

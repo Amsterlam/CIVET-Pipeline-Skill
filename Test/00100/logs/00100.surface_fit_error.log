@@ -1,0 +1,33 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:29:10 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/surface_qc /data/00100/temp/mni_icbm_00100_final_classify.mnc /data/00100/temp/mni_icbm_00100_wm_left.mnc /data/00100/temp/mni_icbm_00100_wm_right.mnc /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/verify/mni_icbm_00100_surface_qc.txt
+mincdefrag /data/00100/temp/mni_icbm_00100_wm_left.mnc /var/tmp/surface_qc_10689//white_mask_left_filled.mnc 0 6
+Kept total of 6725615 voxels of label 0
+Removed total of 188 voxels of label 0
+mincdefrag /data/00100/temp/mni_icbm_00100_wm_right.mnc /var/tmp/surface_qc_10689//white_mask_right_filled.mnc 0 6
+Kept total of 6720624 voxels of label 0
+Removed total of 146 voxels of label 0
+mincresample -clob -quiet -nearest -start -90.25 -126.25 -72.25 -step 0.5 0.5 0.5 -nelements 362 434 362 /var/tmp/surface_qc_10689//white_mask_left_filled.mnc /var/tmp/surface_qc_10689//white_mask_left_filled_iso.mnc
+mincresample -clob -quiet -nearest -start -90.25 -126.25 -72.25 -step 0.5 0.5 0.5 -nelements 362 434 362 /var/tmp/surface_qc_10689//white_mask_right_filled.mnc /var/tmp/surface_qc_10689//white_mask_right_filled_iso.mnc
+surface_mask2 -binary_mask /var/tmp/surface_qc_10689//white_mask_left_filled_iso.mnc /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /var/tmp/surface_qc_10689//wqc_tmp.mnc
+dilate_volume /var/tmp/surface_qc_10689//wqc_tmp.mnc /var/tmp/surface_qc_10689//wqc.mnc 0 6 1
+392237
+minccalc -quiet -clobber -expression if(abs(A[0]-A[1])>0.5){out=1;}else{out=0;} /var/tmp/surface_qc_10689//white_mask_left_filled_iso.mnc /var/tmp/surface_qc_10689//wqc.mnc /var/tmp/surface_qc_10689//diff.mnc
+surface_mask2 -binary_mask /var/tmp/surface_qc_10689//white_mask_right_filled_iso.mnc /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /var/tmp/surface_qc_10689//wqc_tmp.mnc
+dilate_volume /var/tmp/surface_qc_10689//wqc_tmp.mnc /var/tmp/surface_qc_10689//wqc.mnc 0 6 1
+397520
+minccalc -quiet -clobber -expression if(abs(A[0]-A[1])>0.5){out=1;}else{out=0;} /var/tmp/surface_qc_10689//white_mask_right_filled_iso.mnc /var/tmp/surface_qc_10689//wqc.mnc /var/tmp/surface_qc_10689//diff.mnc
+minccalc -quiet -clobber -expression if(A[0]>1.5&&A[1]>0.5){out=A[0];}else{out=0;} /data/00100/temp/mni_icbm_00100_final_classify.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /var/tmp/surface_qc_10689//diff.mnc
+mincdefrag /var/tmp/surface_qc_10689//diff.mnc /var/tmp/surface_qc_10689//diff.mnc 2 6
+Kept total of 788823 voxels of label 2
+Removed total of 1860 voxels of label 2
+mincresample -quiet -clob -nearest -start -90.25 -126.25 -72.25 -step 0.5 0.5 0.5 -nelements 362 434 362 /var/tmp/surface_qc_10689//diff.mnc /var/tmp/surface_qc_10689//diff_iso.mnc
+surface_mask2 -binary_mask /var/tmp/surface_qc_10689//diff_iso.mnc /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /var/tmp/surface_qc_10689//gqc_left.mnc
+surface_mask2 -binary_mask /var/tmp/surface_qc_10689//diff_iso.mnc /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /var/tmp/surface_qc_10689//gqc_right.mnc
+dilate_volume /var/tmp/surface_qc_10689//gqc_left.mnc /var/tmp/surface_qc_10689//gqc_left.mnc 0 6 1
+283409
+dilate_volume /var/tmp/surface_qc_10689//gqc_right.mnc /var/tmp/surface_qc_10689//gqc_right.mnc 0 6 1
+287503
+minccalc -quiet -clobber -expression if( A[0]>0.5 || A[1]>0.5 ) {out=1;} else {out=0;}; /var/tmp/surface_qc_10689//gqc_left.mnc /var/tmp/surface_qc_10689//gqc_right.mnc /var/tmp/surface_qc_10689//gqc.mnc
+minccalc -quiet -clobber -expression if((A[0]>0.5&&A[1]<0.5)||(A[0]<0.5&&A[1]>0.5)){1}else{0} /var/tmp/surface_qc_10689//diff_iso.mnc /var/tmp/surface_qc_10689//gqc.mnc /var/tmp/surface_qc_10689//diff.mnc
+Elapsed time in surface_qc (10689) and children:
+49.34 sec (user) + 0.21 sec (system) = 49.55 sec (total)

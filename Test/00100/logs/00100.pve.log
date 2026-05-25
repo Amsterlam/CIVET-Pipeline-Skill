@@ -1,0 +1,315 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:25 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/pve_script -clobber -iterate -restrict /data/00100/mask/mni_icbm_00100_skull_mask.mnc -subcortical /opt/CIVET/Linux-x86_64/share/pve/gipt_icbm152sym09a.mnc -noncortical_mask /data/00100/temp/mni_icbm_00100_subcortical_mask.mnc -classify -mask /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_headmask.mnc -curve auto -nlxfm /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm -image /data/00100/classify/mni_icbm_00100_cls_clean.mnc /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_pve
+[pve_script] [root@a04db95c6f84:/] [2026-05-23 05:01:25] /opt/CIVET/Linux-x86_64/bin/mincresample -quiet -clobber -unsigned -byte -nearest -like /data/00100/final/mni_icbm_00100_t1_final.mnc /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_headmask.mnc /var/tmp/pve_script_5137//pve_mask.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:25 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincresample -quiet -clobber -unsigned -byte -nearest -like /data/00100/final/mni_icbm_00100_t1_final.mnc /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_headmask.mnc /var/tmp/pve_script_5137//pve_mask.mnc
+[pve_script] [root@a04db95c6f84:/] [2026-05-23 05:01:25] /opt/CIVET/Linux-x86_64/bin/minccalc -quiet -clobber -expression 'if( abs(A[1]-2)<0.5 ){0}else{A[0]}' /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/temp/mni_icbm_00100_subcortical_mask.mnc /var/tmp/pve_script_5137//pve_restrict.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:25 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/minccalc -quiet -clobber -expression if( abs(A[1]-2)<0.5 ){0}else{A[0]} /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/temp/mni_icbm_00100_subcortical_mask.mnc /var/tmp/pve_script_5137//pve_restrict.mnc
+[pve_script] [root@a04db95c6f84:/] [2026-05-23 05:01:25] /opt/CIVET/Linux-x86_64/bin/mincresample -quiet -clobber -unsigned -byte -like /data/00100/final/mni_icbm_00100_t1_final.mnc -transform /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm -nearest -invert /opt/CIVET/Linux-x86_64/share/pve/gipt_icbm152sym09a.mnc /var/tmp/pve_script_5137//pve_subcortical_mask.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:25 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincresample -quiet -clobber -unsigned -byte -like /data/00100/final/mni_icbm_00100_t1_final.mnc -transform /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm -nearest -invert /opt/CIVET/Linux-x86_64/share/pve/gipt_icbm152sym09a.mnc /var/tmp/pve_script_5137//pve_subcortical_mask.mnc
+[pve_script] [root@a04db95c6f84:/] [2026-05-23 05:01:32] /opt/CIVET/Linux-x86_64/bin/pve_curvature -clobber /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_cls_clean.mnc /var/tmp/pve_script_5137//pve_mask.mnc /var/tmp/pve_script_5137//pve_curvature_tmp
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:32 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/pve_curvature -clobber /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_cls_clean.mnc /var/tmp/pve_script_5137//pve_mask.mnc /var/tmp/pve_script_5137//pve_curvature_tmp
+minccalc -quiet -expression if(abs(A[0]-3)<0.5&&A[1]>0.5){1}else{0} /data/00100/classify/mni_icbm_00100_cls_clean.mnc /var/tmp/pve_script_5137//pve_mask.mnc /tmp/pve_curvature-eke3So39/white.mnc
+mincdefrag /tmp/pve_curvature-eke3So39/white.mnc /tmp/pve_curvature-eke3So39/white.mnc 1 6
+Kept total of 600556 voxels of label 1
+Removed total of 5976 voxels of label 1
+dilate_volume /tmp/pve_curvature-eke3So39/white.mnc /tmp/pve_curvature-eke3So39/white.mnc 0 6 1
+240503
+mincreshape -quiet -image_range 0 20 /tmp/pve_curvature-eke3So39/white.mnc /tmp/pve_curvature-eke3So39/white20.mnc
+mincchamfer -max_dist 20 /tmp/pve_curvature-eke3So39/white20.mnc /tmp/pve_curvature-eke3So39/chamf.mnc
+Reading in input data.
+Writing volumetric data.
+mincmorph -convolve -kern /tmp/pve_curvature-eke3So39/dx.kern /tmp/pve_curvature-eke3So39/chamf.mnc /tmp/pve_curvature-eke3So39/dx.mnc
+mincmorph -convolve -kern /tmp/pve_curvature-eke3So39/dy.kern /tmp/pve_curvature-eke3So39/chamf.mnc /tmp/pve_curvature-eke3So39/dy.mnc
+mincmorph -convolve -kern /tmp/pve_curvature-eke3So39/dz.kern /tmp/pve_curvature-eke3So39/chamf.mnc /tmp/pve_curvature-eke3So39/dz.mnc
+minccalc -quiet -expression if(A[3]<19){clamp(sqrt(A[0]^2+A[1]^2+A[2]^2),0,2)}else{2} /tmp/pve_curvature-eke3So39/dx.mnc /tmp/pve_curvature-eke3So39/dy.mnc /tmp/pve_curvature-eke3So39/dz.mnc /tmp/pve_curvature-eke3So39/chamf.mnc /tmp/pve_curvature-eke3So39/dxyz.mnc
+geo_smooth 0.1 4 /tmp/pve_curvature-eke3So39/dxyz.mnc /tmp/pve_curvature-eke3So39/smooth.mnc
+4 time steps of size 0.1
+Iteration 1
+Iteration 2
+Iteration 3
+Iteration 4
+minccalc -quiet -expression if(A[1]<0.5){if(A[0]>1){0}else{A[0]-1;}} else 0 /tmp/pve_curvature-eke3So39/smooth.mnc /tmp/pve_curvature-eke3So39/white.mnc /tmp/pve_curvature-eke3So39/grad.mnc
+mincblur -quiet -no_apodize -fwhm 4 /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/pve_curvature-eke3So39/temp
+Making byte volume...
+make_curvature_volume /tmp/pve_curvature-eke3So39/temp_blur.mnc /tmp/pve_curvature-eke3So39/temp
+minccalc -quiet -expression if(A[0]<-0.1){A[0]}else{0} /tmp/pve_curvature-eke3So39/temp_k1.mnc /tmp/pve_curvature-eke3So39/curve.mnc
+dilate_volume /tmp/pve_curvature-eke3So39/white.mnc /tmp/pve_curvature-eke3So39/white.mnc 1 6 2
+174625
+186065
+minccalc -quiet -clobber -expression if(A[2]<0.5){2.0*A[0]+5.0*A[1]}else{0} /tmp/pve_curvature-eke3So39/curve.mnc /tmp/pve_curvature-eke3So39/grad.mnc /tmp/pve_curvature-eke3So39/white.mnc /var/tmp/pve_script_5137//pve_curvature_tmp_cg.mnc
+[pve_script] [root@a04db95c6f84:/] [2026-05-23 05:01:49] /opt/CIVET/Linux-x86_64/bin/pve -clobber -subcortical /var/tmp/pve_script_5137//pve_subcortical_mask.mnc -curve /var/tmp/pve_script_5137//pve_curvature_tmp_cg.mnc -est_params -iterations 30 -image /data/00100/classify/mni_icbm_00100_cls_clean.mnc -classify -mask /var/tmp/pve_script_5137//pve_mask.mnc -restrict /var/tmp/pve_script_5137//pve_restrict.mnc /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_pve
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:49 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/pve -clobber -subcortical /var/tmp/pve_script_5137//pve_subcortical_mask.mnc -curve /var/tmp/pve_script_5137//pve_curvature_tmp_cg.mnc -est_params -iterations 30 -image /data/00100/classify/mni_icbm_00100_cls_clean.mnc -classify -mask /var/tmp/pve_script_5137//pve_mask.mnc -restrict /var/tmp/pve_script_5137//pve_restrict.mnc /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_pve
+White matter mean: 554693.618634 
+Gray  matter mean: 415986.879880 
+CSF mean: 169425.680865 
+SC mean: 449639.222464 
+White matter variance: 384093153.026234 
+Gray matter variance: 974430546.815128 
+CSF variance: 2319570842.255860 
+SC variance: 1199505299.191402 
+Beta 0.100000 
+Same -2.000000 
+Similar -1.000000 
+Different 1.000000 
+Exact ml estimates: 1 
+Simplified ml estimates: 0 
+Parameter updates: 0 
+Iteration 1 
+ICM step 
+Old Mean, WM: 554693.618634 GM: 415986.879880 SC: 449639.222464 CSF: 169425.680865 
+Old Variance, WM: 384093153.026234 GM: 974430546.815128 SC: 1199505299.191402 CSF: 2319570842.255860 
+White matter mean: 551635.267710 
+Gray  matter mean: 401662.862294 
+CSF mean: 158499.644619 
+SC mean: 446844.609233 
+White matter variance: 441343281.769176 
+Gray matter variance: 1021288855.066646 
+CSF variance: 2511525818.850198 
+SC variance: 1293606851.429275 
+New Mean, WM: 553164.443172 GM: 408824.871087 SC: 448241.915849 CSF: 163962.662742 
+New Variance, WM: 412718217.397705 GM: 997859700.940887 SC: 1246556075.310338 CSF: 2415548330.553029 
+Change in mean = 0.037745  Change in variance = 0.083309
+changed_1: 328234
+Iteration 2 
+ICM step 
+Old Mean, WM: 553164.443172 GM: 408824.871087 SC: 448241.915849 CSF: 163962.662742 
+Old Variance, WM: 412718217.397705 GM: 997859700.940887 SC: 1246556075.310338 CSF: 2415548330.553029 
+White matter mean: 550848.247600 
+Gray  matter mean: 399240.165332 
+CSF mean: 156995.626965 
+SC mean: 446051.090022 
+White matter variance: 455155555.566807 
+Gray matter variance: 1063545964.029774 
+CSF variance: 2458700298.201181 
+SC variance: 1304496485.674463 
+New Mean, WM: 552006.345386 GM: 404032.518210 SC: 447146.502935 CSF: 160479.144853 
+New Variance, WM: 433936886.482256 GM: 1030702832.485331 SC: 1275526280.492401 CSF: 2437124314.377105 
+Change in mean = 0.024825  Change in variance = 0.059032
+changed_2: 87614
+Iteration 3 
+ICM step 
+Old Mean, WM: 552006.345386 GM: 404032.518210 SC: 447146.502935 CSF: 160479.144853 
+Old Variance, WM: 433936886.482256 GM: 1030702832.485331 SC: 1275526280.492401 CSF: 2437124314.377105 
+White matter mean: 550484.717267 
+Gray  matter mean: 397496.938850 
+CSF mean: 156415.110533 
+SC mean: 445531.371627 
+White matter variance: 466835445.241250 
+Gray matter variance: 1095416272.480099 
+CSF variance: 2436684877.351174 
+SC variance: 1306769221.752714 
+New Mean, WM: 551245.531327 GM: 400764.728530 SC: 446338.937281 CSF: 158447.127693 
+New Variance, WM: 450386165.861753 GM: 1063059552.482715 SC: 1291147751.122557 CSF: 2436904595.864140 
+Change in mean = 0.015260  Change in variance = 0.047543
+changed_3: 45087
+Iteration 4 
+ICM step 
+Old Mean, WM: 551245.531327 GM: 400764.728530 SC: 446338.937281 CSF: 158447.127693 
+Old Variance, WM: 450386165.861753 GM: 1063059552.482715 SC: 1291147751.122557 CSF: 2436904595.864140 
+White matter mean: 549815.100263 
+Gray  matter mean: 396217.035340 
+CSF mean: 155726.834821 
+SC mean: 445023.812840 
+White matter variance: 475475567.539863 
+Gray matter variance: 1125123637.690871 
+CSF variance: 2411899530.542711 
+SC variance: 1306424164.397158 
+New Mean, WM: 550530.315795 GM: 398490.881935 SC: 445681.375061 CSF: 157086.981257 
+New Variance, WM: 462930866.700808 GM: 1094091595.086793 SC: 1298785957.759858 CSF: 2424402063.203425 
+Change in mean = 0.010451  Change in variance = 0.039565
+changed_4: 26981
+Iteration 5 
+ICM step 
+Old Mean, WM: 550530.315795 GM: 398490.881935 SC: 445681.375061 CSF: 157086.981257 
+Old Variance, WM: 462930866.700808 GM: 1094091595.086793 SC: 1298785957.759858 CSF: 2424402063.203425 
+White matter mean: 549752.625038 
+Gray  matter mean: 395299.404274 
+CSF mean: 155336.050195 
+SC mean: 444535.751355 
+White matter variance: 484714763.171962 
+Gray matter variance: 1119563523.509070 
+CSF variance: 2397489424.209739 
+SC variance: 1307620319.914160 
+New Mean, WM: 550141.470417 GM: 396895.143105 SC: 445108.563208 CSF: 156211.515726 
+New Variance, WM: 473822814.936385 GM: 1106827559.297932 SC: 1303203138.837009 CSF: 2410945743.706582 
+Change in mean = 0.006933  Change in variance = 0.026305
+changed_5: 17532
+Iteration 6 
+ICM step 
+Old Mean, WM: 550141.470417 GM: 396895.143105 SC: 445108.563208 CSF: 156211.515726 
+Old Variance, WM: 473822814.936385 GM: 1106827559.297932 SC: 1303203138.837009 CSF: 2410945743.706582 
+White matter mean: 549535.848588 
+Gray  matter mean: 394821.405912 
+CSF mean: 155170.847253 
+SC mean: 444410.591257 
+White matter variance: 491831502.251320 
+Gray matter variance: 1138338790.364662 
+CSF variance: 2391734653.636808 
+SC variance: 1309043828.027462 
+New Mean, WM: 549838.659502 GM: 395858.274508 SC: 444759.577233 CSF: 155691.181490 
+New Variance, WM: 482827158.593853 GM: 1122583174.831297 SC: 1306123483.432235 CSF: 2401340198.671695 
+Change in mean = 0.004282  Change in variance = 0.023681
+changed_6: 11993
+Iteration 7 
+ICM step 
+Old Mean, WM: 549838.659502 GM: 395858.274508 SC: 444759.577233 CSF: 155691.181490 
+Old Variance, WM: 482827158.593853 GM: 1122583174.831297 SC: 1306123483.432235 CSF: 2401340198.671695 
+White matter mean: 549344.229947 
+Gray  matter mean: 394240.470183 
+CSF mean: 155086.358946 
+SC mean: 444228.197145 
+White matter variance: 491531975.674252 
+Gray matter variance: 1148700960.974342 
+CSF variance: 2388508232.504107 
+SC variance: 1307548444.692962 
+New Mean, WM: 549591.444725 GM: 395049.372346 SC: 444493.887189 CSF: 155388.770218 
+New Variance, WM: 487179567.134053 GM: 1135642067.902820 SC: 1306835964.062599 CSF: 2394924215.587901 
+Change in mean = 0.002861  Change in variance = 0.014806
+changed_7: 8421
+Iteration 8 
+ICM step 
+Old Mean, WM: 549591.444725 GM: 395049.372346 SC: 444493.887189 CSF: 155388.770218 
+Old Variance, WM: 487179567.134053 GM: 1135642067.902820 SC: 1306835964.062599 CSF: 2394924215.587901 
+White matter mean: 549219.908443 
+Gray  matter mean: 394228.939521 
+CSF mean: 155000.612748 
+SC mean: 444045.803034 
+White matter variance: 491365521.141906 
+Gray matter variance: 1147311358.315347 
+CSF variance: 2387790190.324781 
+SC variance: 1307412884.114824 
+New Mean, WM: 549405.676584 GM: 394639.155933 SC: 444269.845111 CSF: 155194.691483 
+New Variance, WM: 489272544.137979 GM: 1141476713.109083 SC: 1307124424.088711 CSF: 2391357202.956341 
+Change in mean = 0.001661  Change in variance = 0.006830
+changed_8: 5991
+Iteration 9 
+ICM step 
+Old Mean, WM: 549405.676584 GM: 394639.155933 SC: 444269.845111 CSF: 155194.691483 
+Old Variance, WM: 489272544.137979 GM: 1141476713.109083 SC: 1307124424.088711 CSF: 2391357202.956341 
+White matter mean: 549089.926432 
+Gray  matter mean: 393946.123823 
+CSF mean: 154884.048235 
+SC mean: 443985.004996 
+White matter variance: 496009629.985956 
+Gray matter variance: 1151609876.090870 
+CSF variance: 2386697515.819037 
+SC variance: 1307239688.095045 
+New Mean, WM: 549247.801508 GM: 394292.639878 SC: 444127.425054 CSF: 155039.369859 
+New Variance, WM: 492641087.061968 GM: 1146543294.599977 SC: 1307182056.091878 CSF: 2389027359.387689 
+Change in mean = 0.001363  Change in variance = 0.008200
+changed_9: 4241
+Iteration 10 
+ICM step 
+Old Mean, WM: 549247.801508 GM: 394292.639878 SC: 444127.425054 CSF: 155039.369859 
+Old Variance, WM: 492641087.061968 GM: 1146543294.599977 SC: 1307182056.091878 CSF: 2389027359.387689 
+White matter mean: 549097.893071 
+Gray  matter mean: 394031.450724 
+CSF mean: 154767.483723 
+SC mean: 443924.206959 
+White matter variance: 497544621.303382 
+Gray matter variance: 1146913520.393104 
+CSF variance: 2383122680.222057 
+SC variance: 1309181170.227914 
+New Mean, WM: 549172.847290 GM: 394162.045301 SC: 444025.816006 CSF: 154903.426791 
+New Variance, WM: 495092854.182675 GM: 1146728407.496540 SC: 1308181613.159896 CSF: 2386075019.804873 
+Change in mean = 0.000948  Change in variance = 0.005107
+changed_10: 3114
+Iteration 11 
+ICM step 
+Old Mean, WM: 549172.847290 GM: 394162.045301 SC: 444025.816006 CSF: 154903.426791 
+Old Variance, WM: 495092854.182675 GM: 1146728407.496540 SC: 1308181613.159896 CSF: 2386075019.804873 
+White matter mean: 549038.143276 
+Gray  matter mean: 393679.451053 
+CSF mean: 154913.608660 
+SC mean: 443863.408922 
+White matter variance: 496582665.603718 
+Gray matter variance: 1159461948.410889 
+CSF variance: 2378474429.832868 
+SC variance: 1308238987.426724 
+New Mean, WM: 549105.495283 GM: 393920.748177 SC: 443944.612464 CSF: 154908.517726 
+New Variance, WM: 495837759.893197 GM: 1153095177.953715 SC: 1308210300.293310 CSF: 2382274724.818871 
+Change in mean = 0.000626  Change in variance = 0.005940
+changed_11: 2175
+Iteration 12 
+ICM step 
+Old Mean, WM: 549105.495283 GM: 393920.748177 SC: 443944.612464 CSF: 154908.517726 
+Old Variance, WM: 495837759.893197 GM: 1153095177.953715 SC: 1308210300.293310 CSF: 2382274724.818871 
+White matter mean: 548887.615722 
+Gray  matter mean: 393701.254487 
+CSF mean: 154913.608660 
+SC mean: 443863.408922 
+White matter variance: 499625873.951339 
+Gray matter variance: 1161842250.966396 
+CSF variance: 2378474429.832868 
+SC variance: 1308141721.027597 
+New Mean, WM: 548996.555502 GM: 393811.001332 SC: 443904.010693 CSF: 154911.063193 
+New Variance, WM: 497731816.922268 GM: 1157468714.460055 SC: 1308176010.660454 CSF: 2380374577.325870 
+Change in mean = 0.000343  Change in variance = 0.005422
+changed_12: 1614
+Iteration 13 
+ICM step 
+Old Mean, WM: 548996.555502 GM: 393811.001332 SC: 443904.010693 CSF: 154911.063193 
+Old Variance, WM: 497731816.922268 GM: 1157468714.460055 SC: 1308176010.660454 CSF: 2380374577.325870 
+White matter mean: 548938.140987 
+Gray  matter mean: 393469.802649 
+CSF mean: 154913.608660 
+SC mean: 443620.636069 
+White matter variance: 503143141.547024 
+Gray matter variance: 1161767013.749106 
+CSF variance: 2378474429.832868 
+SC variance: 1305730017.861272 
+New Mean, WM: 548967.348245 GM: 393640.401990 SC: 443762.323381 CSF: 154912.335927 
+New Variance, WM: 500437479.234646 GM: 1159617864.104581 SC: 1306953014.260863 CSF: 2379424503.579369 
+Change in mean = 0.000437  Change in variance = 0.005729
+changed_13: 1129
+Iteration 14 
+ICM step 
+Old Mean, WM: 548967.348245 GM: 393640.401990 SC: 443762.323381 CSF: 154912.335927 
+Old Variance, WM: 500437479.234646 GM: 1159617864.104581 SC: 1306953014.260863 CSF: 2379424503.579369 
+White matter mean: 548938.140987 
+Gray  matter mean: 393602.300440 
+CSF mean: 154796.834499 
+SC mean: 443802.610884 
+White matter variance: 503143141.547024 
+Gray matter variance: 1151407986.403259 
+CSF variance: 2375430304.805644 
+SC variance: 1306900676.204087 
+New Mean, WM: 548952.744616 GM: 393621.351215 SC: 443782.467133 CSF: 154854.585213 
+New Variance, WM: 501790310.390835 GM: 1155512925.253920 SC: 1306926845.232475 CSF: 2377427404.192506 
+Change in mean = 0.000377  Change in variance = 0.004538
+changed_14: 847
+Iteration 15 
+ICM step 
+changed_15: 420
+Iteration 16 
+ICM step 
+changed_16: 231
+Iteration 17 
+ICM step 
+changed_17: 204
+Iteration 18 
+ICM step 
+changed_18: 146
+Iteration 19 
+ICM step 
+changed_19: 113
+Iteration 20 
+ICM step 
+changed_20: 103
+Iteration 21 
+ICM step 
+changed_21: 95
+Iteration 22 
+ICM step 
+changed_22: 77
+Iteration 23 
+ICM step 
+changed_23: 79
+Computing ml partial volume fractions 
+Elapsed time in pve_script (5137) and children:
+107.73 sec (user) + 0.26 sec (system) = 107.99 sec (total)

@@ -1,0 +1,98 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:35:23 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/multispectral_stx_registration -nothreshold -clobber -single-stage -lsq12 -modeldir /opt/CIVET/Linux-x86_64/share/mni-models -model mni_icbm152_t1_tal_nlin_sym_09a -source_mask targetOnly /data/00100/native/mni_icbm_00100_t1_nuc.mnc /data/00100/native/mni_icbm_00100_t2_nuc.mnc /data/00100/native/mni_icbm_00100_pd_nuc.mnc /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/transforms/linear/mni_icbm_00100_t2pd_tal.xfm
+[multispectral_stx_registration] [root@a04db95c6f84:/] [2026-05-23 04:35:23] /opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/bestlinreg.pl -clobber -target_mask /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc -nmi -lsq12 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:35:23 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/bestlinreg.pl -clobber -target_mask /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc -nmi -lsq12 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm
+Warning: For optimal results, you should use masking.
+Usage: bestlinreg.pl [options] source.mnc target.mnc output.xfm [output.mnc]
+       bestlinreg.pl -help to list options
+
+-+-------------------------[0]-------------------------
+ | steps:          8 8 8
+ | blur_fwhm:      16
+ | simplex:        32
+ | source:         /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_16_blur.mnc
+ | target:         /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_16_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_0.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 16 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_16
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 16 /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_16
+Making byte volume...
+minctracc -clobber -nmi -lsq6 -step 8 8 8 -simplex 32 -tol 0.001 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_init.xfm /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_16_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_16_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_0.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.11905750
+Final objective function value = -0.12211308
+-+-------------------------[1]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      8
+ | simplex:        16
+ | source:         /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_8_blur.mnc
+ | target:         /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_1.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 8 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_8
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 8 /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_8
+Making byte volume...
+minctracc -clobber -nmi -lsq7 -step 4 4 4 -simplex 16 -tol 0.0001 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_0.xfm /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_8_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_1.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.07881776
+Final objective function value = -0.12434840
+-+-------------------------[2]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      8
+ | simplex:        16
+ | source:         /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_8_blur.mnc
+ | target:         /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2.xfm
+-+-----------------------------------------------------
+
+minctracc -clobber -nmi -lsq12 -step 4 4 4 -simplex 16 -tol 0.0001 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_1.xfm /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_8_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.12434839
+Final objective function value = -0.13918181
+-+-------------------------[3]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      4
+ | simplex:        8
+ | source:         /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4_blur.mnc
+ | target:         /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_4_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_3.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 4 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 4 /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_4
+Making byte volume...
+minctracc -clobber -nmi -lsq12 -step 4 4 4 -simplex 8 -tol 0.0001 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2.xfm /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_4_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_3.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.11125977
+Final objective function value = -0.11269659
+-+-------------------------[4]-------------------------
+ | steps:          2 2 2
+ | blur_fwhm:      2
+ | simplex:        4
+ | source:         /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2_blur.mnc
+ | target:         /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_2_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 2 /data/00100/native/mni_icbm_00100_t1_nuc.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 2 /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_2
+Making byte volume...
+minctracc -clobber -nmi -lsq12 -step 2 2 2 -simplex 4 -tol 0.0005 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_3.xfm -model_mask /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_2_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.02972169
+Final objective function value = -0.03819720
+mv -f /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4.xfm /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm
+Elapsed time in multispectral_stx_registration (1698) and children:
+55.94 sec (user) + 0.22 sec (system) = 56.16 sec (total)

@@ -1,0 +1,23 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:51:26 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/lobe_stats /data/00100/surfaces/mni_icbm_00100_surface_rsl_right_native_volume_40mm.txt /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/lobes/icbm_avg_mid_sym_mc_atlas_right.txt total cortical volume /data/00100/surfaces/mni_icbm_00100_lobes_lobe_volumes_40mm_right.dat
+vertstats_math -abs -old_style_file /data/00100/surfaces/mni_icbm_00100_surface_rsl_right_native_volume_40mm.txt /tmp/lobe_stats-UvirHexm/field_abs.txt
+vertstats_math -const2 -1 1 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 0 2 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 1 3 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 2 4 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 3 5 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 4 6 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 5 7 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 6 8 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+vertstats_math -const2 7 9 -seg -old_style_file /tmp/lobe_stats-UvirHexm/labels_rsl.txt /tmp/lobe_stats-UvirHexm/masked_labels.txt
+vertstats_math -mult -old_style_file /tmp/lobe_stats-UvirHexm/masked_labels.txt /tmp/lobe_stats-UvirHexm/field_abs.txt /tmp/lobe_stats-UvirHexm/masked_field.txt
+Elapsed time in lobe_stats (13367) and children:
+1.67 sec (user) + 0.2 sec (system) = 1.87 sec (total)

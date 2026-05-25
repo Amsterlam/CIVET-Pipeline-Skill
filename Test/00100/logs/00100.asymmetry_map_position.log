@@ -1,0 +1,7 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:50:05 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/asymmetry_position_map -clobber /data/00100/surfaces/mni_icbm_00100_mid_surface_rsl_left_81920.obj /data/00100/surfaces/mni_icbm_00100_mid_surface_rsl_right_81920.obj /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/surfaces/mni_icbm_00100_native_pos_rsl_asym_hemi.txt /data/00100/surfaces/mni_icbm_00100_native_pos_rsl_asym_full.txt
+Rms over the 40962 points: 6.56534
+Average           dist: 5.49314
+Std dev           dist: 3.59576
+Min               dist: 0.00810785
+Max               dist: 22.7367

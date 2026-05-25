@@ -1,0 +1,910 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:03:28 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/cortical_mask /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/classify/mni_icbm_00100_pve_exactcsf.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/mask/mni_icbm_00100_brain_mask.mnc /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm
+minccalc -clobber -expression if(A[1]<0.10){A[0]}else{1} /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/classify/mni_icbm_00100_pve_exactcsf.mnc /tmp/cortical_mask-lgIq1EdX/cls_tmp.mnc
+Processing:.....................................................................................................................................................................................Done
+mincmath -clobber -mult /tmp/cortical_mask-lgIq1EdX/cls_tmp.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /tmp/cortical_mask-lgIq1EdX/cls_tmp_masked.mnc
+Processing:.....................................................................................................................................................................................Done
+mincdefrag /tmp/cortical_mask-lgIq1EdX/cls_tmp_masked.mnc /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc 3 6
+Kept total of 783280 voxels of label 3
+Removed total of 3748 voxels of label 3
+mincdefrag /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc 2 6
+Kept total of 711906 voxels of label 2
+Removed total of 7916 voxels of label 2
+cortical_surface /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc 1.5 /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm
+transform_objects /opt/CIVET/Linux-x86_64/bin/../share/cortical_surface/white_8192.obj /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc invert
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 6 6 6
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 /opt/CIVET/Linux-x86_64/bin/../share/cortical_surface/white_8192.obj -.04 .04 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Iteration 1: avg  0.65  max   3.57  hist:  14%   35    2
+Iteration 2: avg  0.62  max   4.19  hist:  11%   31    5    1
+Iteration 3: avg  0.59  max   3.41  hist:  10%   28    2
+Iteration 4: avg  0.57  max   3.34  hist:   8%   17    2
+Iteration 5: avg  0.55  max   3.26  hist:   7%   15    2
+Iteration 6: avg  0.53  max   3.19  hist:   6%   15    1
+Iteration 7: avg  0.51  max   3.11  hist:   5%   13    1
+Iteration 8: avg  0.49  max   3.04  hist:   5%   11    1
+Iteration 9: avg  0.48  max   2.97  hist:   4%   10
+Iteration 10: avg  0.46  max   2.90  hist:   3%    9
+Iteration 11: avg  0.45  max   2.83  hist:   3%    6
+Iteration 12: avg  0.44  max   2.76  hist:   95    5
+Iteration 13: avg  0.43  max   2.98  hist:   84    7
+Iteration 14: avg  0.42  max   2.82  hist:   74    5
+Iteration 15: avg  0.41  max   2.67  hist:   63    5
+Iteration 16: avg  0.40  max   2.51  hist:   53    4
+Iteration 17: avg  0.39  max   2.44  hist:   43    4
+Iteration 18: avg  0.38  max   2.37  hist:   34    3
+Iteration 19: avg  0.38  max   2.32  hist:   31    2
+Iteration 20: avg  0.37  max   2.26  hist:   29    1
+Iteration 21: avg  0.36  max   2.20  hist:   24    1
+Iteration 22: avg  0.36  max   2.14  hist:   22    1
+Iteration 23: avg  0.35  max   2.09  hist:   20    1
+Iteration 24: avg  0.35  max   2.03  hist:   15    1
+Iteration 25: avg  0.34  max   1.98  hist:   13
+Iteration 26: avg  0.34  max   2.74  hist:   14    1
+Iteration 27: avg  0.34  max   3.02  hist:   10    1    1
+Iteration 28: avg  0.33  max   2.87  hist:    9    2
+Iteration 29: avg  0.33  max   2.72  hist:    9    2
+Iteration 30: avg  0.32  max   2.58  hist:    8    2
+Iteration 31: avg  0.32  max   2.44  hist:    7    2
+Iteration 32: avg  0.32  max   2.52  hist:    5    3
+Iteration 33: avg  0.31  max   2.37  hist:    4    3
+Iteration 34: avg  0.31  max   2.22  hist:    6    1
+Iteration 35: avg  0.30  max   2.07  hist:    6    1
+Iteration 36: avg  0.30  max   1.92  hist:    7
+Iteration 37: avg  0.30  max   1.98  hist:    8
+Iteration 38: avg  0.30  max   1.84  hist:    8
+Iteration 39: avg  0.29  max   2.95  hist:    7    1
+Iteration 40: avg  0.29  max   2.60  hist:    6    1
+Iteration 41: avg  0.29  max   2.47  hist:    4    1
+Iteration 42: avg  0.28  max   2.34  hist:    5    1
+Iteration 43: avg  0.28  max   2.22  hist:    3    1
+Iteration 44: avg  0.28  max   2.09  hist:         1
+Iteration 45: avg  0.27  max   1.97  hist:    1
+Iteration 46: avg  0.27  max   1.86  hist:    1
+Iteration 47: avg  0.27  max   1.75  hist:    1
+Iteration 48: avg  0.27  max   1.64  hist:    1
+Iteration 49: avg  0.26  max   2.59  hist:    1    1
+Iteration 50: avg  0.26  max   2.76  hist:         2
+Iteration 51: avg  0.26  max   2.40  hist:         3
+Iteration 52: avg  0.26  max   2.28  hist:         3
+Iteration 53: avg  0.25  max   2.16  hist:    2    1
+Iteration 54: avg  0.25  max   2.04  hist:    2    1
+Iteration 55: avg  0.25  max   1.93  hist:    3
+Iteration 56: avg  0.25  max   1.82  hist:    5
+Iteration 57: avg  0.25  max   2.34  hist:    3    1
+Iteration 58: avg  0.24  max   2.76  hist:    5    2
+Iteration 59: avg  0.24  max   2.60  hist:    5    2
+Iteration 60: avg  0.24  max   2.44  hist:    6    1
+Iteration 61: avg  0.24  max   2.29  hist:    4    1
+Iteration 62: avg  0.23  max   2.15  hist:    2    1
+Iteration 63: avg  0.23  max   2.00  hist:    2    1
+Iteration 64: avg  0.23  max   2.25  hist:    3    1
+Iteration 65: avg  0.23  max   2.16  hist:    3    2
+Iteration 66: avg  0.23  max   2.57  hist:    4    2
+Iteration 67: avg  0.23  max   2.44  hist:    5    2
+Iteration 68: avg  0.22  max   2.31  hist:    5    3
+Iteration 69: avg  0.22  max   2.19  hist:    4    2
+Iteration 70: avg  0.22  max   2.26  hist:    4    2
+Iteration 71: avg  0.22  max   2.14  hist:    5    1
+Iteration 72: avg  0.21  max   2.03  hist:    4    2
+Iteration 73: avg  0.21  max   2.30  hist:    4    1
+Iteration 74: avg  0.21  max   2.19  hist:    1    3
+Iteration 75: avg  0.21  max   2.07  hist:    1    3
+Iteration 76: avg  0.21  max   1.94  hist:    4
+Iteration 77: avg  0.20  max   2.36  hist:    3    2
+Iteration 78: avg  0.20  max   2.48  hist:    1    4
+Iteration 79: avg  0.20  max   2.36  hist:    1    4
+Iteration 80: avg  0.20  max   2.23  hist:    4    2
+Iteration 81: avg  0.20  max   2.12  hist:    4    2
+Iteration 82: avg  0.19  max   2.17  hist:    2    3
+Iteration 83: avg  0.19  max   2.42  hist:    3    2
+Iteration 84: avg  0.19  max   2.41  hist:    4    2
+Iteration 85: avg  0.19  max   2.29  hist:    3    2
+Iteration 86: avg  0.19  max   2.17  hist:    2    2
+Iteration 87: avg  0.19  max   2.51  hist:    3    2
+Iteration 88: avg  0.18  max   2.38  hist:    2    3
+Iteration 89: avg  0.18  max   2.28  hist:    3    2
+Iteration 90: avg  0.18  max   2.16  hist:    4    1
+Iteration 91: avg  0.18  max   2.46  hist:    3    3
+Iteration 92: avg  0.18  max   2.34  hist:    3    3
+Iteration 93: avg  0.17  max   2.24  hist:    3    3
+Iteration 94: avg  0.17  max   2.42  hist:    4    2
+Iteration 95: avg  0.17  max   2.31  hist:    2    3
+Iteration 96: avg  0.17  max   2.21  hist:    4    2
+Iteration 97: avg  0.17  max   2.40  hist:    2    3
+Iteration 98: avg  0.17  max   2.28  hist:    3    2
+Iteration 99: avg  0.16  max   2.18  hist:    3    2
+Iteration 100: avg  0.17  max   2.37  hist:    3    3
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 4 4 4
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 /opt/CIVET/Linux-x86_64/bin/../share/cortical_surface/white_8192.obj -.04 .04 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Iteration 1: avg  0.21  max   2.27  hist:    5    3
+Iteration 2: avg  0.20  max   2.25  hist:    5    2
+Iteration 3: avg  0.19  max   2.34  hist:    6    2
+Iteration 4: avg  0.19  max   2.49  hist:    6    3
+Iteration 5: avg  0.19  max   2.79  hist:    5    4
+Iteration 6: avg  0.18  max   2.66  hist:    5    4
+Iteration 7: avg  0.18  max   2.54  hist:    6    3
+Iteration 8: avg  0.18  max   2.41  hist:    6    3
+Iteration 9: avg  0.17  max   2.30  hist:    6    3
+Iteration 10: avg  0.17  max   2.20  hist:    5    3
+Iteration 11: avg  0.17  max   2.18  hist:    6    3
+Iteration 12: avg  0.16  max   2.28  hist:    6    2
+Iteration 13: avg  0.16  max   2.22  hist:    4    3
+Iteration 14: avg  0.16  max   2.30  hist:    4    4
+Iteration 15: avg  0.16  max   2.47  hist:    6    3
+Iteration 16: avg  0.16  max   2.35  hist:    5    3
+Iteration 17: avg  0.15  max   2.23  hist:    5    3
+Iteration 18: avg  0.15  max   2.24  hist:    5    3
+Iteration 19: avg  0.15  max   2.30  hist:    5    3
+Iteration 20: avg  0.15  max   2.28  hist:    6    2
+Iteration 21: avg  0.14  max   2.27  hist:    5    3
+Iteration 22: avg  0.14  max   2.22  hist:    4    3
+Iteration 23: avg  0.14  max   2.41  hist:    4    4
+Iteration 24: avg  0.14  max   2.30  hist:    5    3
+Iteration 25: avg  0.14  max   2.29  hist:    5    3
+Iteration 26: avg  0.14  max   2.27  hist:    5    3
+Iteration 27: avg  0.13  max   2.25  hist:    6    2
+Iteration 28: avg  0.13  max   2.20  hist:    5    3
+Iteration 29: avg  0.13  max   2.14  hist:    6    2
+Iteration 30: avg  0.13  max   2.35  hist:    5    3
+Iteration 31: avg  0.13  max   2.26  hist:    3    4
+Iteration 32: avg  0.13  max   2.25  hist:    4    4
+Iteration 33: avg  0.12  max   2.18  hist:    6    2
+Iteration 34: avg  0.12  max   2.29  hist:    6    2
+Iteration 35: avg  0.12  max   2.27  hist:    6    2
+Iteration 36: avg  0.12  max   2.31  hist:    5    3
+Iteration 37: avg  0.12  max   2.23  hist:    5    3
+Iteration 38: avg  0.12  max   2.17  hist:    4    4
+Iteration 39: avg  0.12  max   2.27  hist:    5    2
+Iteration 40: avg  0.11  max   2.25  hist:    6    2
+Iteration 41: avg  0.11  max   2.23  hist:    6    2
+Iteration 42: avg  0.11  max   2.27  hist:    5    3
+Iteration 43: avg  0.11  max   2.16  hist:    5    3
+Iteration 44: avg  0.11  max   2.26  hist:    5    3
+Iteration 45: avg  0.11  max   2.24  hist:    5    3
+Iteration 46: avg  0.11  max   2.22  hist:    6    2
+Iteration 47: avg  0.11  max   2.29  hist:    4    3
+Iteration 48: avg  0.10  max   2.25  hist:    5    3
+Iteration 49: avg  0.10  max   2.14  hist:    5    3
+Iteration 50: avg  0.13  max   2.21  hist:    6    2
+Iteration 51: avg  0.12  max   2.14  hist:    6    2
+Iteration 52: avg  0.12  max   2.24  hist:    4    4
+Iteration 53: avg  0.12  max   2.21  hist:    5    3
+Iteration 54: avg  0.12  max   2.13  hist:    5    3
+Iteration 55: avg  0.11  max   2.13  hist:    5    2
+Iteration 56: avg  0.11  max   2.22  hist:    5    3
+Iteration 57: avg  0.11  max   2.20  hist:    5    3
+Iteration 58: avg  0.10  max   2.13  hist:    5    3
+Iteration 59: avg  0.10  max   2.13  hist:    6    2
+Iteration 60: avg  0.10  max   2.20  hist:    5    3
+Iteration 61: avg  0.10  max   2.13  hist:    5    3
+Iteration 62: avg  0.09  max   2.13  hist:    6    2
+Iteration 63: avg  0.09  max   2.24  hist:    5    3
+Iteration 64: avg  0.09  max   2.13  hist:    6    2
+Iteration 65: avg  0.09  max   2.19  hist:    6    2
+Iteration 66: avg  0.09  max   2.33  hist:    6    2
+Iteration 67: avg  0.09  max   2.22  hist:    6    2
+Iteration 68: avg  0.08  max   2.19  hist:    6    2
+Iteration 69: avg  0.08  max   2.34  hist:    6    2
+Iteration 70: avg  0.08  max   2.22  hist:    5    3
+Iteration 71: avg  0.08  max   2.30  hist:    5    3
+Iteration 72: avg  0.08  max   2.01  hist:    6    2
+Iteration 73: avg  0.08  max   2.37  hist:    6    2
+Iteration 74: avg  0.08  max   2.26  hist:    6    2
+Iteration 75: avg  0.08  max   2.13  hist:    6    2
+Iteration 76: avg  0.07  max   2.09  hist:    5    3
+Iteration 77: avg  0.07  max   2.10  hist:    5    3
+Iteration 78: avg  0.07  max   2.07  hist:    5    3
+Iteration 79: avg  0.07  max   2.13  hist:    5    3
+Iteration 80: avg  0.07  max   2.10  hist:    5    3
+Iteration 81: avg  0.07  max   2.09  hist:    5    3
+Iteration 82: avg  0.07  max   2.08  hist:    4    4
+Iteration 83: avg  0.07  max   2.16  hist:    5    3
+Iteration 84: avg  0.07  max   2.11  hist:    5    3
+Iteration 85: avg  0.07  max   2.08  hist:    5    3
+Iteration 86: avg  0.06  max   2.07  hist:    5    3
+Iteration 87: avg  0.06  max   2.08  hist:    4    4
+Iteration 88: avg  0.06  max   2.04  hist:    5    3
+Iteration 89: avg  0.06  max   2.15  hist:    5    3
+Iteration 90: avg  0.06  max   2.09  hist:    6    2
+Iteration 91: avg  0.06  max   2.06  hist:    7    1
+Iteration 92: avg  0.06  max   2.09  hist:    5    3
+Iteration 93: avg  0.06  max   2.02  hist:    7    1
+Iteration 94: avg  0.06  max   2.13  hist:    6    2
+Iteration 95: avg  0.06  max   2.08  hist:    7    1
+Iteration 96: avg  0.05  max   2.04  hist:    6    2
+Iteration 97: avg  0.05  max   2.09  hist:    6    2
+Iteration 98: avg  0.05  max   2.02  hist:    6    2
+Iteration 99: avg  0.05  max   1.99  hist:    8
+Iteration 100: avg  0.11  max   2.13  hist:    6    2
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 4 4 4
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 /opt/CIVET/Linux-x86_64/bin/../share/cortical_surface/white_8192.obj -.08 .08 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Iteration 1: avg  0.24  max   2.06  hist:    8    1
+Iteration 2: avg  0.23  max   2.22  hist:    5    4
+Iteration 3: avg  0.22  max   2.11  hist:    6    3
+Iteration 4: avg  0.20  max   2.04  hist:    5    4
+Iteration 5: avg  0.20  max   2.31  hist:    8    3
+Iteration 6: avg  0.19  max   2.31  hist:    5    4
+Iteration 7: avg  0.18  max   2.31  hist:    4    5
+Iteration 8: avg  0.17  max   2.04  hist:    4    4
+Iteration 9: avg  0.16  max   2.36  hist:    4    4
+Iteration 10: avg  0.16  max   2.31  hist:    4    5
+Iteration 11: avg  0.15  max   2.31  hist:    4    5
+Iteration 12: avg  0.15  max   2.30  hist:    4    5
+Iteration 13: avg  0.14  max   2.38  hist:    6    4
+Iteration 14: avg  0.14  max   2.30  hist:    4    5
+Iteration 15: avg  0.14  max   2.30  hist:    5    4
+Iteration 16: avg  0.13  max   2.41  hist:    6    4
+Iteration 17: avg  0.13  max   2.49  hist:    6    3
+Iteration 18: avg  0.12  max   2.44  hist:    5    4
+Iteration 19: avg  0.12  max   2.41  hist:    5    4
+Iteration 20: avg  0.12  max   2.49  hist:    8    4
+Iteration 21: avg  0.11  max   2.44  hist:    8    3
+Iteration 22: avg  0.11  max   2.42  hist:    5    4
+Iteration 23: avg  0.10  max   2.49  hist:    5    4
+Iteration 24: avg  0.10  max   2.45  hist:    4    4
+Iteration 25: avg  0.10  max   2.42  hist:    5    3
+Iteration 26: avg  0.09  max   2.49  hist:    4    4
+Iteration 27: avg  0.09  max   2.45  hist:    4    4
+Iteration 28: avg  0.09  max   2.48  hist:    4    4
+Iteration 29: avg  0.09  max   2.45  hist:    5    4
+Iteration 30: avg  0.08  max   2.48  hist:    5    4
+Iteration 31: avg  0.08  max   2.45  hist:    7    4
+Iteration 32: avg  0.08  max   2.49  hist:    6    4
+Iteration 33: avg  0.08  max   2.45  hist:    5    4
+Iteration 34: avg  0.07  max   2.49  hist:    6    4
+Iteration 35: avg  0.07  max   2.46  hist:    6    4
+Iteration 36: avg  0.07  max   2.47  hist:    7    4
+Iteration 37: avg  0.07  max   2.43  hist:    7    4
+Iteration 38: avg  0.07  max   2.46  hist:    6    4
+Iteration 39: avg  0.07  max   2.42  hist:    8    4
+Iteration 40: avg  0.06  max   2.45  hist:    7    4
+Iteration 41: avg  0.06  max   2.41  hist:    8    3
+Iteration 42: avg  0.06  max   2.44  hist:    6    3
+Iteration 43: avg  0.06  max   2.43  hist:    7    3
+Iteration 44: avg  0.06  max   2.42  hist:    7    3
+Iteration 45: avg  0.06  max   2.42  hist:    7    3
+Iteration 46: avg  0.06  max   2.42  hist:    6    3
+Iteration 47: avg  0.05  max   2.41  hist:    7    3
+Iteration 48: avg  0.05  max   2.41  hist:    6    3
+Iteration 49: avg  0.05  max   2.41  hist:    7    3
+Iteration 50: avg  0.10  max   2.41  hist:    6    3
+Iteration 51: avg  0.09  max   2.42  hist:    5    3
+Iteration 52: avg  0.08  max   2.43  hist:    6    3
+Iteration 53: avg  0.08  max   2.44  hist:    6    3
+Iteration 54: avg  0.07  max   2.44  hist:    5    3
+Iteration 55: avg  0.07  max   2.45  hist:    4    3
+Iteration 56: avg  0.07  max   2.45  hist:    4    3
+Iteration 57: avg  0.06  max   2.45  hist:    4    3
+Iteration 58: avg  0.06  max   2.46  hist:    4    3
+Iteration 59: avg  0.06  max   2.46  hist:    4    3
+Iteration 60: avg  0.05  max   2.46  hist:    4    3
+Iteration 61: avg  0.05  max   2.47  hist:    4    3
+Iteration 62: avg  0.05  max   2.47  hist:    4    3
+Iteration 63: avg  0.05  max   2.47  hist:    6    2
+Iteration 64: avg  0.04  max   2.48  hist:    6    2
+Iteration 65: avg  0.04  max   2.48  hist:    5    3
+Iteration 66: avg  0.04  max   2.48  hist:    6    2
+Iteration 67: avg  0.04  max   2.48  hist:    5    3
+Iteration 68: avg  0.04  max   2.48  hist:    6    2
+Iteration 69: avg  0.04  max   2.49  hist:    6    2
+Iteration 70: avg  0.04  max   2.49  hist:    5    2
+Iteration 71: avg  0.04  max   2.49  hist:    5    2
+Iteration 72: avg  0.03  max   2.49  hist:    5    2
+Iteration 73: avg  0.03  max   2.49  hist:    5    2
+Iteration 74: avg  0.03  max   2.49  hist:    5    2
+Iteration 75: avg  0.03  max   2.50  hist:    5    2
+Iteration 76: avg  0.03  max   2.50  hist:    5    2
+Iteration 77: avg  0.03  max   2.50  hist:    7    2
+Iteration 78: avg  0.03  max   2.50  hist:    7    2
+Iteration 79: avg  0.03  max   2.50  hist:    6    2
+Iteration 80: avg  0.03  max   2.50  hist:    6    1
+Iteration 81: avg  0.03  max   2.50  hist:    6    1
+Iteration 82: avg  0.03  max   2.51  hist:    6    1
+Iteration 83: avg  0.03  max   2.51  hist:    6    1
+Iteration 84: avg  0.03  max   2.51  hist:    7    1
+Iteration 85: avg  0.03  max   2.51  hist:    7    2
+Iteration 86: avg  0.03  max   2.51  hist:    8    1
+Iteration 87: avg  0.03  max   2.51  hist:    7    2
+Iteration 88: avg  0.03  max   2.51  hist:    7    1
+Iteration 89: avg  0.03  max   2.51  hist:    6    2
+Iteration 90: avg  0.03  max   2.52  hist:    7    1
+Iteration 91: avg  0.03  max   2.52  hist:    6    2
+Iteration 92: avg  0.02  max   2.52  hist:    6    1
+Iteration 93: avg  0.02  max   2.52  hist:    6    2
+Iteration 94: avg  0.02  max   2.52  hist:    7    1
+Iteration 95: avg  0.02  max   2.52  hist:    5    2
+Iteration 96: avg  0.02  max   2.52  hist:    5    1
+Iteration 97: avg  0.02  max   2.52  hist:    4    2
+Iteration 98: avg  0.02  max   2.52  hist:    4    2
+Iteration 99: avg  0.02  max   2.53  hist:    4    2
+Iteration 100: avg  0.09  max   2.53  hist:    4    2
+subdivide_polygons /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 4 4 4
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.08 .08 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Creating parametric tetrahedral sphere: 32768
+Iteration 1: avg  0.25  max   3.31  hist:   1%    6    1
+Iteration 2: avg  0.23  max   3.27  hist:   1%    6    1
+Iteration 3: avg  0.21  max   3.23  hist:   96    6    1
+Iteration 4: avg  0.20  max   3.14  hist:   71    6    1
+Iteration 5: avg  0.19  max   3.06  hist:   60    6    1
+Iteration 6: avg  0.17  max   2.98  hist:   53    6
+Iteration 7: avg  0.16  max   2.90  hist:   48    5
+Iteration 8: avg  0.15  max   2.82  hist:   38    5
+Iteration 9: avg  0.15  max   2.74  hist:   31    5
+Iteration 10: avg  0.14  max   2.66  hist:   30    3
+Iteration 11: avg  0.13  max   2.58  hist:   27    3
+Iteration 12: avg  0.13  max   2.50  hist:   20    2
+Iteration 13: avg  0.12  max   2.41  hist:   16    3
+Iteration 14: avg  0.12  max   2.33  hist:   13    3
+Iteration 15: avg  0.11  max   2.28  hist:   11    3
+Iteration 16: avg  0.11  max   2.25  hist:   10    3
+Iteration 17: avg  0.10  max   2.21  hist:   11    2
+Iteration 18: avg  0.10  max   2.17  hist:   13    1
+Iteration 19: avg  0.09  max   2.13  hist:   13    1
+Iteration 20: avg  0.09  max   2.09  hist:    6    1
+Iteration 21: avg  0.08  max   2.05  hist:    7    1
+Iteration 22: avg  0.08  max   2.01  hist:    5    1
+Iteration 23: avg  0.08  max   1.97  hist:    5
+Iteration 24: avg  0.07  max   1.93  hist:    5
+Iteration 25: avg  0.07  max   1.89  hist:    6
+Iteration 26: avg  0.07  max   1.85  hist:    5
+Iteration 27: avg  0.06  max   1.81  hist:    4
+Iteration 28: avg  0.06  max   1.76  hist:    4
+Iteration 29: avg  0.06  max   1.72  hist:    4
+Iteration 30: avg  0.06  max   1.67  hist:    5
+Iteration 31: avg  0.05  max   1.63  hist:    4
+Iteration 32: avg  0.05  max   1.58  hist:    4
+Iteration 33: avg  0.05  max   1.54  hist:    4
+Iteration 34: avg  0.05  max   1.49  hist:    3
+Iteration 35: avg  0.05  max   1.44  hist:    2
+Iteration 36: avg  0.04  max   1.39  hist:    3
+Iteration 37: avg  0.04  max   1.34  hist:    2
+Iteration 38: avg  0.04  max   1.30  hist:    2
+Iteration 39: avg  0.04  max   1.25  hist:    1
+Iteration 40: avg  0.04  max   1.36  hist:    2
+Iteration 41: avg  0.04  max   1.27  hist:    2
+Iteration 42: avg  0.04  max   1.19  hist:    2
+Iteration 43: avg  0.03  max   1.10  hist:    2
+Iteration 44: avg  0.03  max   1.02  hist:    1
+Iteration 45: avg  0.03  max   0.94  hist:
+Iteration 46: avg  0.03  max   0.90  hist:
+Iteration 47: avg  0.03  max   1.06  hist:    1
+Iteration 48: avg  0.03  max   0.94  hist:
+Iteration 49: avg  0.03  max   0.83  hist:
+Iteration 50: avg  0.07  max   0.75  hist:
+Iteration 51: avg  0.04  max   0.72  hist:
+Iteration 52: avg  0.03  max   0.78  hist:
+Iteration 53: avg  0.03  max   0.67  hist:
+Iteration 54: avg  0.03  max   0.67  hist:
+Iteration 55: avg  0.02  max   0.97  hist:
+Iteration 56: avg  0.02  max   0.88  hist:
+Iteration 57: avg  0.02  max   0.93  hist:
+Iteration 58: avg  0.02  max   0.82  hist:
+Iteration 59: avg  0.02  max   0.72  hist:
+Iteration 60: avg  0.02  max   1.05  hist:    1
+Iteration 61: avg  0.02  max   0.93  hist:
+Iteration 62: avg  0.02  max   1.08  hist:    1
+Iteration 63: avg  0.02  max   0.97  hist:
+Iteration 64: avg  0.02  max   0.87  hist:
+Iteration 65: avg  0.02  max   0.80  hist:
+Iteration 66: avg  0.02  max   0.74  hist:
+Iteration 67: avg  0.02  max   0.68  hist:
+Iteration 68: avg  0.02  max   0.73  hist:
+Iteration 69: avg  0.02  max   0.95  hist:
+Iteration 70: avg  0.01  max   0.87  hist:
+Iteration 71: avg  0.01  max   0.78  hist:
+Iteration 72: avg  0.01  max   1.04  hist:    2
+Iteration 73: avg  0.01  max   0.95  hist:
+Iteration 74: avg  0.01  max   0.94  hist:
+Iteration 75: avg  0.01  max   0.83  hist:
+Iteration 76: avg  0.01  max   0.90  hist:
+Iteration 77: avg  0.01  max   0.80  hist:
+Iteration 78: avg  0.01  max   0.71  hist:
+Iteration 79: avg  0.01  max   0.63  hist:
+Iteration 80: avg  0.01  max   0.92  hist:
+Iteration 81: avg  0.01  max   0.85  hist:
+Iteration 82: avg  0.01  max   0.78  hist:
+Iteration 83: avg  0.01  max   0.72  hist:
+Iteration 84: avg  0.01  max   0.66  hist:
+Iteration 85: avg  0.01  max   0.68  hist:
+Iteration 86: avg  0.01  max   0.96  hist:
+Iteration 87: avg  0.01  max   0.89  hist:
+Iteration 88: avg  0.01  max   0.83  hist:
+Iteration 89: avg  0.01  max   0.96  hist:
+Iteration 90: avg  0.01  max   0.85  hist:
+Iteration 91: avg  0.01  max   0.75  hist:
+Iteration 92: avg  0.01  max   0.73  hist:
+Iteration 93: avg  0.01  max   0.68  hist:
+Iteration 94: avg  0.01  max   0.83  hist:
+Iteration 95: avg  0.01  max   0.77  hist:
+Iteration 96: avg  0.01  max   0.71  hist:
+Iteration 97: avg  0.01  max   0.66  hist:
+Iteration 98: avg  0.01  max   0.62  hist:
+Iteration 99: avg  0.01  max   0.59  hist:
+Iteration 100: avg  0.06  max   0.69  hist:
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 3 3 3
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.08 .08 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Creating parametric tetrahedral sphere: 32768
+Iteration 1: avg  0.11  max   1.21  hist:    3
+Iteration 2: avg  0.10  max   1.21  hist:    4
+Iteration 3: avg  0.09  max   1.21  hist:    4
+Iteration 4: avg  0.08  max   1.13  hist:    2
+Iteration 5: avg  0.08  max   1.05  hist:    1
+Iteration 6: avg  0.07  max   0.97  hist:
+Iteration 7: avg  0.07  max   0.89  hist:
+Iteration 8: avg  0.06  max   1.36  hist:    1
+Iteration 9: avg  0.06  max   1.28  hist:    1
+Iteration 10: avg  0.05  max   1.20  hist:    1
+Iteration 11: avg  0.05  max   1.21  hist:    2
+Iteration 12: avg  0.04  max   1.13  hist:    2
+Iteration 13: avg  0.04  max   1.04  hist:    1
+Iteration 14: avg  0.03  max   0.97  hist:
+Iteration 15: avg  0.03  max   0.90  hist:
+Iteration 16: avg  0.03  max   0.83  hist:
+Iteration 17: avg  0.02  max   0.90  hist:
+Iteration 18: avg  0.02  max   0.81  hist:
+Iteration 19: avg  0.02  max   0.73  hist:
+Iteration 20: avg  0.01  max   0.67  hist:
+Iteration 21: avg  0.01  max   0.61  hist:
+Iteration 22: avg  0.01  max   0.57  hist:
+Iteration 23: avg  0.01  max   1.00  hist:
+Iteration 24: avg  0.01  max   0.91  hist:
+Iteration 25: avg  0.01  max   0.83  hist:
+Iteration 26: avg  0.01  max   0.77  hist:
+Iteration 27: avg  0.01  max   0.94  hist:
+Iteration 28: avg  0.01  max   1.32  hist:    1
+Iteration 29: avg  0.01  max   1.45  hist:    2
+Iteration 30: avg  0.01  max   1.37  hist:    2
+Iteration 31: avg  0.01  max   1.29  hist:    2
+Iteration 32: avg  0.01  max   1.50  hist:    2
+Iteration 33: avg  0.01  max   1.44  hist:    3
+Iteration 34: avg  0.01  max   1.38  hist:    2
+Iteration 35: avg  0.01  max   1.32  hist:    2
+Iteration 36: avg  0.01  max   1.27  hist:    1
+Iteration 37: avg  0.01  max   1.21  hist:    1
+Iteration 38: avg  0.01  max   1.15  hist:    1
+Iteration 39: avg  0.01  max   1.09  hist:    1
+Iteration 40: avg  0.01  max   1.01  hist:    1
+Iteration 41: avg  0.01  max   0.92  hist:
+Iteration 42: avg  0.01  max   0.85  hist:
+Iteration 43: avg  0.01  max   1.20  hist:    1
+Iteration 44: avg  0.01  max   1.12  hist:    1
+Iteration 45: avg  0.01  max   1.04  hist:    1
+Iteration 46: avg  0.01  max   0.96  hist:
+Iteration 47: avg  0.01  max   0.88  hist:
+Iteration 48: avg  0.00  max   0.81  hist:
+Iteration 49: avg  0.00  max   0.74  hist:
+Iteration 50: avg  0.07  max   0.98  hist:
+Iteration 51: avg  0.03  max   0.87  hist:
+Iteration 52: avg  0.02  max   0.78  hist:
+Iteration 53: avg  0.02  max   0.70  hist:
+Iteration 54: avg  0.02  max   0.73  hist:
+Iteration 55: avg  0.01  max   0.86  hist:
+Iteration 56: avg  0.01  max   0.83  hist:
+Iteration 57: avg  0.01  max   0.75  hist:
+Iteration 58: avg  0.01  max   0.68  hist:
+Iteration 59: avg  0.01  max   0.73  hist:
+Iteration 60: avg  0.01  max   0.84  hist:
+Iteration 61: avg  0.01  max   1.09  hist:    1
+Iteration 62: avg  0.01  max   0.99  hist:
+Iteration 63: avg  0.01  max   0.91  hist:
+Iteration 64: avg  0.01  max   0.69  hist:
+Iteration 65: avg  0.00  max   0.92  hist:
+Iteration 66: avg  0.00  max   0.81  hist:
+Iteration 67: avg  0.00  max   1.08  hist:    1
+Iteration 68: avg  0.00  max   0.98  hist:
+Iteration 69: avg  0.00  max   0.61  hist:
+Iteration 70: avg  0.00  max   0.55  hist:
+Iteration 71: avg  0.00  max   0.49  hist:
+Iteration 72: avg  0.00  max   0.44  hist:
+Iteration 73: avg  0.00  max   0.94  hist:
+Iteration 74: avg  0.00  max   1.07  hist:    1
+Iteration 75: avg  0.00  max   0.97  hist:
+Iteration 76: avg  0.00  max   0.87  hist:
+Iteration 77: avg  0.00  max   0.96  hist:
+Iteration 78: avg  0.00  max   0.86  hist:
+Iteration 79: avg  0.00  max   1.13  hist:    1
+Iteration 80: avg  0.00  max   1.02  hist:    1
+Iteration 81: avg  0.00  max   1.07  hist:    1
+Iteration 82: avg  0.00  max   0.96  hist:
+Iteration 83: avg  0.00  max   0.88  hist:
+Iteration 84: avg  0.00  max   0.70  hist:
+Iteration 85: avg  0.00  max   1.03  hist:    1
+Iteration 86: avg  0.00  max   1.06  hist:    1
+Iteration 87: avg  0.00  max   0.88  hist:
+Iteration 88: avg  0.00  max   0.58  hist:
+Iteration 89: avg  0.00  max   0.53  hist:
+Iteration 90: avg  0.00  max   0.49  hist:
+Iteration 91: avg  0.00  max   0.80  hist:
+Iteration 92: avg  0.00  max   1.03  hist:    1
+Iteration 93: avg  0.00  max   0.92  hist:
+Iteration 94: avg  0.00  max   0.82  hist:
+Iteration 95: avg  0.00  max   0.77  hist:
+Iteration 96: avg  0.00  max   0.69  hist:
+Iteration 97: avg  0.00  max   0.90  hist:
+Iteration 98: avg  0.00  max   1.05  hist:    1
+Iteration 99: avg  0.00  max   0.96  hist:
+Iteration 100: avg  0.06  max   0.86  hist:
+subdivide_polygons /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 3 3 3
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.08 .08 .1 .1 30 0 1.5 1.5 - 0 0 0 20 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.11  max   0.67  hist:
+Iteration 2: avg  0.10  max   0.60  hist:
+Iteration 3: avg  0.10  max   0.53  hist:
+Iteration 4: avg  0.09  max   0.60  hist:
+Iteration 5: avg  0.09  max   0.61  hist:
+Iteration 6: avg  0.08  max   0.57  hist:
+Iteration 7: avg  0.08  max   0.67  hist:
+Iteration 8: avg  0.08  max   0.62  hist:
+Iteration 9: avg  0.07  max   0.58  hist:
+Iteration 10: avg  0.07  max   0.54  hist:
+Iteration 11: avg  0.06  max   0.57  hist:
+Iteration 12: avg  0.06  max   0.51  hist:
+Iteration 13: avg  0.05  max   0.55  hist:
+Iteration 14: avg  0.05  max   0.50  hist:
+Iteration 15: avg  0.05  max   0.53  hist:
+Iteration 16: avg  0.04  max   0.58  hist:
+Iteration 17: avg  0.04  max   0.55  hist:
+Iteration 18: avg  0.04  max   0.53  hist:
+Iteration 19: avg  0.04  max   0.48  hist:
+Iteration 20: avg  0.03  max   0.45  hist:
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 2 2 2
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.08 .08 .1 .1 30 0 1.5 1.5 - 0 0 0 20 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.08  max   0.67  hist:
+Iteration 2: avg  0.06  max   0.61  hist:
+Iteration 3: avg  0.05  max   0.56  hist:
+Iteration 4: avg  0.05  max   0.51  hist:
+Iteration 5: avg  0.04  max   0.47  hist:
+Iteration 6: avg  0.04  max   0.53  hist:
+Iteration 7: avg  0.03  max   0.50  hist:
+Iteration 8: avg  0.03  max   0.45  hist:
+Iteration 9: avg  0.03  max   0.47  hist:
+Iteration 10: avg  0.03  max   0.51  hist:
+Iteration 11: avg  0.02  max   0.65  hist:
+Iteration 12: avg  0.02  max   0.61  hist:
+Iteration 13: avg  0.02  max   0.55  hist:
+Iteration 14: avg  0.02  max   0.51  hist:
+Iteration 15: avg  0.02  max   0.59  hist:
+Iteration 16: avg  0.02  max   0.48  hist:
+Iteration 17: avg  0.02  max   0.47  hist:
+Iteration 18: avg  0.02  max   0.63  hist:
+Iteration 19: avg  0.02  max   0.57  hist:
+Iteration 20: avg  0.02  max   0.52  hist:
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 2 2 2
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.15 .15 .1 .1 30 0 1.5 1.5 - 0 0 0 20 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.12  max   0.86  hist:
+Iteration 2: avg  0.10  max   0.97  hist:
+Iteration 3: avg  0.10  max   0.89  hist:
+Iteration 4: avg  0.09  max   0.82  hist:
+Iteration 5: avg  0.09  max   0.98  hist:
+Iteration 6: avg  0.09  max   0.89  hist:
+Iteration 7: avg  0.08  max   0.98  hist:
+Iteration 8: avg  0.08  max   0.92  hist:
+Iteration 9: avg  0.08  max   1.13  hist:    3
+Iteration 10: avg  0.07  max   1.21  hist:    3
+Iteration 11: avg  0.07  max   1.14  hist:    1
+Iteration 12: avg  0.07  max   1.08  hist:    2
+Iteration 13: avg  0.07  max   1.02  hist:    2
+Iteration 14: avg  0.06  max   0.95  hist:
+Iteration 15: avg  0.06  max   1.02  hist:    1
+Iteration 16: avg  0.06  max   1.05  hist:    1
+Iteration 17: avg  0.06  max   0.97  hist:
+Iteration 18: avg  0.06  max   1.16  hist:    2
+Iteration 19: avg  0.05  max   1.13  hist:    2
+Iteration 20: avg  0.05  max   1.08  hist:    4
+box_filter_volume_nd /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /tmp/cortical_surface-ZbJmE5/fit5184.mnc 1.5 1.5 1.5
+Blurred Dimensions 1 out of 3
+Blurred Dimensions 2 out of 3
+Blurred Dimensions 3 out of 3
+deform_surface /tmp/cortical_surface-ZbJmE5/fit5184.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.15 .15 .1 .1 30 0 1.5 1.5 - 0 0 0 20 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.10  max   1.08  hist:    1
+Iteration 2: avg  0.09  max   1.15  hist:    1
+Iteration 3: avg  0.08  max   1.09  hist:    4
+Iteration 4: avg  0.08  max   1.01  hist:    1
+Iteration 5: avg  0.07  max   1.11  hist:    1
+Iteration 6: avg  0.07  max   1.26  hist:    2
+Iteration 7: avg  0.06  max   1.19  hist:    2
+Iteration 8: avg  0.05  max   1.24  hist:    2
+Iteration 9: avg  0.05  max   1.18  hist:    4
+Iteration 10: avg  0.04  max   1.34  hist:    5
+Iteration 11: avg  0.04  max   1.29  hist:    4
+Iteration 12: avg  0.04  max   1.23  hist:    1
+Iteration 13: avg  0.04  max   1.17  hist:    2
+Iteration 14: avg  0.04  max   1.11  hist:    2
+Iteration 15: avg  0.03  max   1.06  hist:    3
+Iteration 16: avg  0.03  max   1.00  hist:    1
+Iteration 17: avg  0.03  max   0.95  hist:
+Iteration 18: avg  0.03  max   0.90  hist:
+Iteration 19: avg  0.03  max   1.06  hist:    1
+Iteration 20: avg  0.03  max   1.05  hist:    2
+deform_surface /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.15 .15 .1 .1 30 0 1.5 1.5 - 0 0 0 50 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.11  max   1.31  hist:    9
+Iteration 2: avg  0.10  max   1.21  hist:    5
+Iteration 3: avg  0.09  max   1.12  hist:    3
+Iteration 4: avg  0.08  max   1.39  hist:    3
+Iteration 5: avg  0.08  max   1.32  hist:    1
+Iteration 6: avg  0.07  max   1.24  hist:    2
+Iteration 7: avg  0.07  max   1.18  hist:    2
+Iteration 8: avg  0.06  max   1.47  hist:    3
+Iteration 9: avg  0.05  max   1.41  hist:    3
+Iteration 10: avg  0.05  max   1.35  hist:    3
+Iteration 11: avg  0.04  max   1.30  hist:    2
+Iteration 12: avg  0.04  max   1.24  hist:    3
+Iteration 13: avg  0.03  max   1.22  hist:    3
+Iteration 14: avg  0.03  max   1.23  hist:    7
+Iteration 15: avg  0.02  max   1.16  hist:    7
+Iteration 16: avg  0.02  max   1.13  hist:    7
+Iteration 17: avg  0.02  max   1.26  hist:    1
+Iteration 18: avg  0.02  max   1.18  hist:    1
+Iteration 19: avg  0.02  max   1.19  hist:    3
+Iteration 20: avg  0.02  max   1.11  hist:    4
+Iteration 21: avg  0.02  max   1.03  hist:    3
+Iteration 22: avg  0.02  max   1.18  hist:    3
+Iteration 23: avg  0.02  max   1.28  hist:    4
+Iteration 24: avg  0.02  max   1.20  hist:    3
+Iteration 25: avg  0.01  max   0.94  hist:
+Iteration 26: avg  0.01  max   1.13  hist:    6
+Iteration 27: avg  0.01  max   1.21  hist:    2
+Iteration 28: avg  0.01  max   1.22  hist:    3
+Iteration 29: avg  0.01  max   1.22  hist:    6
+Iteration 30: avg  0.01  max   1.25  hist:    7
+Iteration 31: avg  0.01  max   1.17  hist:    5
+Iteration 32: avg  0.01  max   1.21  hist:    4
+Iteration 33: avg  0.01  max   1.16  hist:    5
+Iteration 34: avg  0.01  max   1.11  hist:    3
+Iteration 35: avg  0.01  max   1.12  hist:    3
+Iteration 36: avg  0.01  max   1.15  hist:    5
+Iteration 37: avg  0.01  max   1.03  hist:    2
+Iteration 38: avg  0.01  max   1.04  hist:    1
+Iteration 39: avg  0.01  max   0.99  hist:
+Iteration 40: avg  0.01  max   1.06  hist:    2
+Iteration 41: avg  0.01  max   1.28  hist:    1
+Iteration 42: avg  0.01  max   1.22  hist:    2
+Iteration 43: avg  0.01  max   1.21  hist:    3
+Iteration 44: avg  0.01  max   1.14  hist:    3
+Iteration 45: avg  0.01  max   1.07  hist:    2
+Iteration 46: avg  0.01  max   1.03  hist:    1
+Iteration 47: avg  0.01  max   1.13  hist:    4
+Iteration 48: avg  0.01  max   1.16  hist:    3
+Iteration 49: avg  0.01  max   1.18  hist:    3
+Iteration 50: avg  0.06  max   1.10  hist:    2
+deform_surface /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.15 .15 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Creating parametric tetrahedral sphere: 131072
+Iteration 1: avg  0.06  max   1.26  hist:    5
+Iteration 2: avg  0.01  max   1.17  hist:    4
+Iteration 3: avg  0.01  max   1.10  hist:    4
+Iteration 4: avg  0.01  max   1.02  hist:    4
+Iteration 5: avg  0.01  max   1.11  hist:    1
+Iteration 6: avg  0.01  max   1.01  hist:    1
+Iteration 7: avg  0.01  max   1.26  hist:    1
+Iteration 8: avg  0.01  max   1.19  hist:    1
+Iteration 9: avg  0.01  max   2.29  hist:    1    1
+Iteration 10: avg  0.01  max   2.22  hist:    1    1
+Iteration 11: avg  0.01  max   2.15  hist:    2    1
+Iteration 12: avg  0.01  max   2.08  hist:    1    1
+Iteration 13: avg  0.01  max   2.01  hist:    1    1
+Iteration 14: avg  0.01  max   1.94  hist:    1
+Iteration 15: avg  0.01  max   1.88  hist:    4
+Iteration 16: avg  0.01  max   1.81  hist:    6
+Iteration 17: avg  0.01  max   1.74  hist:    4
+Iteration 18: avg  0.01  max   1.68  hist:    7
+Iteration 19: avg  0.01  max   1.61  hist:    7
+Iteration 20: avg  0.01  max   1.54  hist:    1
+Iteration 21: avg  0.01  max   1.48  hist:    4
+Iteration 22: avg  0.01  max   1.41  hist:    5
+Iteration 23: avg  0.01  max   1.35  hist:    3
+Iteration 24: avg  0.01  max   1.29  hist:    4
+Iteration 25: avg  0.01  max   1.22  hist:    5
+Iteration 26: avg  0.01  max   1.16  hist:    4
+Iteration 27: avg  0.01  max   1.25  hist:    3
+Iteration 28: avg  0.00  max   1.14  hist:    3
+Iteration 29: avg  0.00  max   1.11  hist:    3
+Iteration 30: avg  0.00  max   1.11  hist:    2
+Iteration 31: avg  0.00  max   0.99  hist:
+Iteration 32: avg  0.00  max   1.07  hist:    3
+Iteration 33: avg  0.00  max   1.12  hist:    1
+Iteration 34: avg  0.00  max   1.03  hist:    1
+Iteration 35: avg  0.00  max   1.10  hist:    3
+Iteration 36: avg  0.00  max   1.12  hist:    2
+Iteration 37: avg  0.00  max   1.05  hist:    2
+Iteration 38: avg  0.00  max   1.00  hist:    1
+Iteration 39: avg  0.00  max   1.16  hist:    4
+Iteration 40: avg  0.00  max   1.09  hist:    4
+Iteration 41: avg  0.00  max   1.12  hist:    3
+Iteration 42: avg  0.00  max   0.97  hist:
+Iteration 43: avg  0.00  max   1.23  hist:    2
+Iteration 44: avg  0.00  max   0.90  hist:
+Iteration 45: avg  0.00  max   1.12  hist:    2
+Iteration 46: avg  0.00  max   1.45  hist:    3
+Iteration 47: avg  0.00  max   1.36  hist:    2
+Iteration 48: avg  0.00  max   1.14  hist:    1
+Iteration 49: avg  0.00  max   1.08  hist:    1
+Iteration 50: avg  0.06  max   1.24  hist:    6
+Iteration 51: avg  0.01  max   1.42  hist:    6
+Iteration 52: avg  0.01  max   1.33  hist:    6
+Iteration 53: avg  0.01  max   1.28  hist:    9
+Iteration 54: avg  0.01  max   1.21  hist:    5
+Iteration 55: avg  0.01  max   1.14  hist:    3
+Iteration 56: avg  0.01  max   1.05  hist:    1
+Iteration 57: avg  0.00  max   0.95  hist:
+Iteration 58: avg  0.00  max   1.05  hist:    1
+Iteration 59: avg  0.00  max   1.22  hist:    1
+Iteration 60: avg  0.00  max   1.21  hist:    2
+Iteration 61: avg  0.00  max   1.12  hist:    3
+Iteration 62: avg  0.00  max   1.11  hist:    3
+Iteration 63: avg  0.00  max   0.98  hist:
+Iteration 64: avg  0.00  max   1.09  hist:    2
+Iteration 65: avg  0.00  max   1.02  hist:    1
+Iteration 66: avg  0.00  max   0.93  hist:
+Iteration 67: avg  0.00  max   1.06  hist:    2
+Iteration 68: avg  0.00  max   1.16  hist:    1
+Iteration 69: avg  0.00  max   1.16  hist:    3
+Iteration 70: avg  0.00  max   1.09  hist:    2
+Iteration 71: avg  0.00  max   1.18  hist:    2
+Iteration 72: avg  0.00  max   1.10  hist:    2
+Iteration 73: avg  0.00  max   1.13  hist:    2
+Iteration 74: avg  0.00  max   0.94  hist:
+Iteration 75: avg  0.00  max   1.25  hist:    3
+Iteration 76: avg  0.00  max   1.18  hist:    3
+Iteration 77: avg  0.00  max   1.09  hist:    3
+Iteration 78: avg  0.00  max   1.03  hist:    2
+Iteration 79: avg  0.00  max   1.06  hist:    1
+Iteration 80: avg  0.00  max   1.26  hist:    2
+Iteration 81: avg  0.00  max   1.17  hist:    3
+Iteration 82: avg  0.00  max   1.08  hist:    2
+Iteration 83: avg  0.00  max   1.20  hist:    1
+Iteration 84: avg  0.00  max   1.07  hist:    1
+Iteration 85: avg  0.00  max   0.99  hist:
+Iteration 86: avg  0.00  max   1.00  hist:
+Iteration 87: avg  0.00  max   1.03  hist:    1
+Iteration 88: avg  0.00  max   1.01  hist:    1
+Iteration 89: avg  0.00  max   1.17  hist:    1
+Iteration 90: avg  0.00  max   1.22  hist:    2
+Iteration 91: avg  0.00  max   1.25  hist:    4
+Iteration 92: avg  0.00  max   1.23  hist:    4
+Iteration 93: avg  0.00  max   1.19  hist:    7
+Iteration 94: avg  0.00  max   1.11  hist:    3
+Iteration 95: avg  0.00  max   1.27  hist:    4
+Iteration 96: avg  0.00  max   1.24  hist:    2
+Iteration 97: avg  0.00  max   1.14  hist:    3
+Iteration 98: avg  0.00  max   1.06  hist:    2
+Iteration 99: avg  0.00  max   0.97  hist:
+Iteration 100: avg  0.05  max   0.99  hist:
+subdivide_polygons /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc
+deform_surface /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc none 0 0 0 /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc none 0 1 -1 .5 parametric -.25 .25 .1 .1 30 0 1.5 1.5 - 0 0 0 100 0.01 0.0
+Creating parametric tetrahedral sphere: 524288
+Iteration 1: avg  0.12  max   1.23  hist:    5
+Iteration 2: avg  0.11  max   1.13  hist:    1
+Iteration 3: avg  0.10  max   1.02  hist:    1
+Iteration 4: avg  0.09  max   1.01  hist:    1
+Iteration 5: avg  0.09  max   1.03  hist:    1
+Iteration 6: avg  0.08  max   0.91  hist:
+Iteration 7: avg  0.08  max   0.94  hist:
+Iteration 8: avg  0.07  max   1.15  hist:    3
+Iteration 9: avg  0.06  max   1.22  hist:    2
+Iteration 10: avg  0.06  max   1.15  hist:    2
+Iteration 11: avg  0.05  max   1.34  hist:    2
+Iteration 12: avg  0.05  max   1.27  hist:    2
+Iteration 13: avg  0.05  max   1.19  hist:    7
+Iteration 14: avg  0.04  max   1.50  hist:    5
+Iteration 15: avg  0.04  max   1.27  hist:    4
+Iteration 16: avg  0.04  max   1.45  hist:    2
+Iteration 17: avg  0.03  max   1.36  hist:    3
+Iteration 18: avg  0.03  max   1.28  hist:    3
+Iteration 19: avg  0.03  max   1.22  hist:    4
+Iteration 20: avg  0.03  max   1.55  hist:    3
+Iteration 21: avg  0.03  max   1.47  hist:    4
+Iteration 22: avg  0.03  max   1.48  hist:    7
+Iteration 23: avg  0.03  max   1.49  hist:    9
+Iteration 24: avg  0.03  max   1.44  hist:    8
+Iteration 25: avg  0.02  max   1.63  hist:    7
+Iteration 26: avg  0.02  max   1.57  hist:    9
+Iteration 27: avg  0.02  max   1.51  hist:   10
+Iteration 28: avg  0.02  max   1.44  hist:    7
+Iteration 29: avg  0.02  max   1.37  hist:    7
+Iteration 30: avg  0.02  max   1.46  hist:    8
+Iteration 31: avg  0.02  max   1.39  hist:    5
+Iteration 32: avg  0.02  max   1.31  hist:    5
+Iteration 33: avg  0.02  max   1.23  hist:    6
+Iteration 34: avg  0.02  max   1.32  hist:    6
+Iteration 35: avg  0.02  max   1.27  hist:    4
+Iteration 36: avg  0.02  max   1.36  hist:    5
+Iteration 37: avg  0.02  max   1.28  hist:    5
+Iteration 38: avg  0.02  max   1.24  hist:    4
+Iteration 39: avg  0.02  max   1.19  hist:    3
+Iteration 40: avg  0.02  max   1.14  hist:    3
+Iteration 41: avg  0.02  max   1.16  hist:    6
+Iteration 42: avg  0.02  max   1.05  hist:    4
+Iteration 43: avg  0.02  max   1.41  hist:    2
+Iteration 44: avg  0.01  max   1.39  hist:    2
+Iteration 45: avg  0.01  max   1.34  hist:    1
+Iteration 46: avg  0.01  max   1.11  hist:    1
+Iteration 47: avg  0.01  max   1.10  hist:    3
+Iteration 48: avg  0.01  max   1.55  hist:    4
+Iteration 49: avg  0.01  max   1.51  hist:    2
+Iteration 50: avg  0.06  max   1.46  hist:    3
+Iteration 51: avg  0.02  max   1.42  hist:    3
+Iteration 52: avg  0.01  max   1.39  hist:    2
+Iteration 53: avg  0.01  max   1.35  hist:    2
+Iteration 54: avg  0.01  max   1.31  hist:    2
+Iteration 55: avg  0.01  max   1.28  hist:    5
+Iteration 56: avg  0.01  max   1.24  hist:    2
+Iteration 57: avg  0.01  max   1.21  hist:    2
+Iteration 58: avg  0.01  max   1.18  hist:    3
+Iteration 59: avg  0.01  max   1.14  hist:    3
+Iteration 60: avg  0.01  max   1.27  hist:    4
+Iteration 61: avg  0.01  max   1.17  hist:    5
+Iteration 62: avg  0.01  max   1.23  hist:    6
+Iteration 63: avg  0.01  max   1.86  hist:    5
+Iteration 64: avg  0.01  max   1.78  hist:    4
+Iteration 65: avg  0.01  max   1.70  hist:    3
+Iteration 66: avg  0.01  max   1.64  hist:    1
+Iteration 67: avg  0.01  max   1.57  hist:    3
+Iteration 68: avg  0.01  max   1.50  hist:    5
+Iteration 69: avg  0.01  max   1.42  hist:    3
+Iteration 70: avg  0.01  max   1.79  hist:    6
+Iteration 71: avg  0.01  max   1.74  hist:    7
+Iteration 72: avg  0.01  max   1.69  hist:    6
+Iteration 73: avg  0.01  max   1.22  hist:    8
+Iteration 74: avg  0.01  max   1.60  hist:    5
+Iteration 75: avg  0.01  max   1.90  hist:    7
+Iteration 76: avg  0.01  max   1.78  hist:    5
+Iteration 77: avg  0.01  max   1.73  hist:    5
+Iteration 78: avg  0.01  max   1.64  hist:    5
+Iteration 79: avg  0.01  max   1.94  hist:    5
+Iteration 80: avg  0.01  max   1.84  hist:    8
+Iteration 81: avg  0.01  max   1.75  hist:    5
+Iteration 82: avg  0.01  max   1.64  hist:    8
+Iteration 83: avg  0.01  max   1.53  hist:    8
+Iteration 84: avg  0.01  max   1.43  hist:    8
+Iteration 85: avg  0.01  max   1.32  hist:    7
+Iteration 86: avg  0.01  max   1.37  hist:   12
+Iteration 87: avg  0.01  max   1.27  hist:    9
+Iteration 88: avg  0.01  max   1.17  hist:    5
+Iteration 89: avg  0.01  max   1.13  hist:    2
+Iteration 90: avg  0.01  max   1.10  hist:    4
+Iteration 91: avg  0.01  max   1.23  hist:    2
+Iteration 92: avg  0.01  max   1.31  hist:    5
+Iteration 93: avg  0.01  max   2.24  hist:    5    1
+Iteration 94: avg  0.01  max   2.13  hist:    4    1
+Iteration 95: avg  0.01  max   2.34  hist:    6    2
+Iteration 96: avg  0.01  max   2.26  hist:   10    1
+Iteration 97: avg  0.01  max   2.19  hist:    9    2
+Iteration 98: avg  0.01  max   1.68  hist:   11
+Iteration 99: avg  0.01  max   1.57  hist:   12
+Iteration 100: avg  0.06  max   1.46  hist:   14
+Surface extraction finished.
+surface_mask2 -binary_mask /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/cortical_mask-lgIq1EdX/cortex_mask.mnc /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc
+mincmath -clobber -mult /tmp/cortical_mask-lgIq1EdX/cls_defrag.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/mask/mni_icbm_00100_brain_mask.mnc
+Processing:.....................................................................................................................................................................................Done
+Elapsed time in cortical_mask (5177) and children:
+52.62 sec (user) + 0.34 sec (system) = 52.96 sec (total)

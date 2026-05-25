@@ -1,0 +1,33 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:41:59 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/sphere_resample_obj -clobber /data/00100/surfaces/mni_icbm_00100_mid_surface_left_81920.obj /data/00100/transforms/surfreg/mni_icbm_00100_left_surfmap.sm /data/00100/surfaces/mni_icbm_00100_mid_surface_rsl_left_81920.obj
+Tetrahedron output.
+Tetrahedron output.
+control mesh: P 0.3 0.3 0.4 10 1 40962
+target mesh: P 0.3 0.3 0.4 10 1 40962
+mapping: # SurfaceMap 0
+# Columns: control vertex, target vertex0, target vertex1, t1, t2
+40962
+40962
+0 15474 3897 0.55023463254560556 0.05157627942642011
+vector size: 40962 /tmp/sphere_resample_obj-MmpgF4HY/x.txt
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+1:  /tmp/sphere_resample_obj-MmpgF4HY/new_out.txt
+2:  /tmp/sphere_resample_obj-MmpgF4HY/new_out.txt
+Objects output.

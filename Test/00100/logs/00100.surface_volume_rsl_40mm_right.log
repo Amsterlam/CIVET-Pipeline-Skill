@@ -1,0 +1,3 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:50:06 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/cortical_volume_stats /data/00100/surfaces/mni_icbm_00100_white_surface_rsl_right_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_rsl_right_81920.obj /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_right.obj /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm 40 /data/00100/surfaces/mni_icbm_00100_surface_rsl_right_native_volume_40mm.txt
+Total 261176.729653

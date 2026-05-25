@@ -1,0 +1,22 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:39 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/smooth_mask -clobber -binvalue 2 -fwhm 8 -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/VBM/mni_icbm_00100_smooth_8mm_gm.mnc
+[smooth_mask] [root@a04db95c6f84:/] [2026-05-23 05:04:39] /opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -short -segment -const2 1.5 2.5 /data/00100/classify/mni_icbm_00100_pve_classify.mnc /var/tmp/smooth_mask_5264//tissue_mask.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:39 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -short -segment -const2 1.5 2.5 /data/00100/classify/mni_icbm_00100_pve_classify.mnc /var/tmp/smooth_mask_5264//tissue_mask.mnc
+Processing:.....................................................................................................................................................................................Done
+[smooth_mask] [root@a04db95c6f84:/] [2026-05-23 05:04:39] /opt/CIVET/Linux-x86_64/bin/mincblur -verbose -clobber -fwhm 8  /var/tmp/smooth_mask_5264//tissue_mask.mnc /var/tmp/smooth_mask_5264//tissue_mask
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:39 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincblur -verbose -clobber -fwhm 8  /var/tmp/smooth_mask_5264//tissue_mask.mnc /var/tmp/smooth_mask_5264//tissue_mask
+Making byte volume...
+[smooth_mask] [root@a04db95c6f84:/] [2026-05-23 05:04:40] /opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -const2 0 1e99 -clamp /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc /var/tmp/smooth_mask_5264//temp.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:40 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -const2 0 1e99 -clamp /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc /var/tmp/smooth_mask_5264//temp.mnc
+Processing:.....................................................................................................................................................................................Done
+[smooth_mask] [root@a04db95c6f84:/] [2026-05-23 05:04:41] /bin/mv /var/tmp/smooth_mask_5264//temp.mnc /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:41 UTC 2026
+/bin/mv /var/tmp/smooth_mask_5264//temp.mnc /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc
+Value: 1
+Updating history
+[smooth_mask] [root@a04db95c6f84:/] [2026-05-23 05:04:41] /bin/mv /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc /data/00100/VBM/mni_icbm_00100_smooth_8mm_gm.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:04:41 UTC 2026
+/bin/mv /var/tmp/smooth_mask_5264//tissue_mask_blur.mnc /data/00100/VBM/mni_icbm_00100_smooth_8mm_gm.mnc

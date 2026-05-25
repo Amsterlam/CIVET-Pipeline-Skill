@@ -1,0 +1,193 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:45:26 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/verify_image /data//mni_icbm_00100_t1.mnc /data//mni_icbm_00100_t2.mnc /data//mni_icbm_00100_pd.mnc /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/final/mni_icbm_00100_t2_final.mnc /data/00100/final/mni_icbm_00100_pd_final.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc none /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj /data/00100/verify/mni_icbm_00100_surface_qc.txt /data/00100/verify/mni_icbm_00100_classify_qc.txt -lsq12 /data/00100/verify/mni_icbm_00100_verify.png
+mincresample -clobber -byte -unsigned -like /data/00100/final/mni_icbm_00100_t1_final.mnc /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc /tmp/wR2Gm_rNYZ/mni_icbm_00100_skull_mask.mnc
+Transforming slices:.....................................................................................................................................................................................Done
+mincresample -clob -nearest -start -90 -126 -72 -step 2 2 2 -nelements 91 109 91 /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/wR2Gm_rNYZ/verify_template_2.mnc
+Transforming slices:...........................................................................................Done
+mincresample -clobber -like /tmp/wR2Gm_rNYZ/verify_template_2.mnc -trilinear -transform /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc
+Transforming slices:...........................................................................................Done
+classify_qc /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /data/00100/verify/mni_icbm_00100_classify_qc.txt
+create_verify_image -clobber /data/00100/verify/mni_icbm_00100_verify.png -width 1500 -row color:gray:0:824527.52009 title:t1 final image mni_icbm_00100_t1_final.mnc (native at  1.00 x  1.00 x  1.00 mm) (-lsq12) overlay:/opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj:red:1.0 /data/00100/final/mni_icbm_00100_t1_final.mnc -row color:gray:0:824527.52009 title:t1 non-linear registration to mni_icbm152_t1_tal_nlin_sym_09a overlay:/opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj:red:1.0 overlay:/opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_vent.obj:green:0.5 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc -row color:gray:0:4 title:classified image CSF  8.94%  GM 47.91%  WM 40.47%  SC  2.68%
+ /data/00100/classify/mni_icbm_00100_pve_classify.mnc -row color:gray:0:4 title:white surface (12.79%), gray surface ( 9.15%)
+ overlay:/data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj:blue:0.5 overlay:/data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj:red:0.5 overlay:/data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj:blue:0.5 overlay:/data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj:red:0.5 /data/00100/classify/mni_icbm_00100_pve_classify.mnc
+
+----------------------
+Row:     0
+Volume:  /data/00100/final/mni_icbm_00100_t1_final.mnc
+Title:   t1 final image mni_icbm_00100_t1_final.mnc (native at  1.00 x  1.00 x  1.00 mm) (-lsq12)
+Color:   type: gray min: 0 max: 824527.52009 map: 0
+Overlay: type: obj thick: 1.0 value: red file: /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj
+----------------------
+
+----------------------
+Row:     1
+Volume:  /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc
+Title:   t1 non-linear registration to mni_icbm152_t1_tal_nlin_sym_09a
+Color:   map: 0 max: 824527.52009 min: 0 type: gray
+Overlay: value: red file: /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj type: obj thick: 1.0
+Overlay: type: obj thick: 0.5 value: green file: /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_vent.obj
+----------------------
+
+----------------------
+Row:     2
+Volume:  /data/00100/classify/mni_icbm_00100_pve_classify.mnc
+Title:   classified image CSF  8.94%  GM 47.91%  WM 40.47%  SC  2.68%
+
+Color:   max: 4 map: 0 min: 0 type: gray
+----------------------
+
+----------------------
+Row:     3
+Volume:  /data/00100/classify/mni_icbm_00100_pve_classify.mnc
+Title:   white surface (12.79%), gray surface ( 9.15%)
+
+Color:   type: gray min: 0 map: 0 max: 4
+Overlay: file: /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj value: blue thick: 0.5 type: obj
+Overlay: file: /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj value: red thick: 0.5 type: obj
+Overlay: type: obj thick: 0.5 value: blue file: /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj
+Overlay: file: /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj value: red thick: 0.5 type: obj
+----------------------
+Plane: t Slice: -35
+Plane: t Slice: 10
+Plane: t Slice: 65
+Plane: s Slice: -30
+Plane: s Slice: 60
+Plane: c Slice: -90
+Plane: c Slice: -25
+Plane: c Slice: 30
+================ Processing row 0 =================
+set_object_colour /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red red
+================ Processing row 1 =================
+set_object_colour /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ red
+set_object_colour /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_vent.obj /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green green
+================ Processing row 2 =================
+================ Processing row 3 =================
+set_object_colour /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue blue
+set_object_colour /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red red
+set_object_colour /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue blue
+set_object_colour /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red red
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_GTgDA.obj 0 30 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_mrmQy.obj 0 1 0 0 30 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_DnkOW.obj 0 1 0 0 30 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_qbine.obj 0 1 0 0 30 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_gqgLi.obj 0 1 0 0 30 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_ZCkm2.obj 0 -25 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_3VBi3.obj 0 1 0 0 -25 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_4JtDU.obj 0 1 0 0 -25 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_du0s_.obj 0 1 0 0 -25 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_hebG1.obj 0 1 0 0 -25 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_vsYT1.obj 0 -90 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_HUiey.obj 0 1 0 0 -90 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_7Ok2G.obj 0 1 0 0 -90 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_vRvLj.obj 0 1 0 0 -90 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_23O1c.obj 0 1 0 0 -90 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_c5MkA.obj 60 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_RSBGd.obj 1 0 0 60 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_GrgQr.obj 1 0 0 60 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_acFhD.obj 1 0 0 60 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_UViPp.obj 1 0 0 60 0 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_Vdxpz.obj -30 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_dtBMK.obj 1 0 0 -30 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_eusrY.obj 1 0 0 -30 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_3zMXh.obj 1 0 0 -30 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_MJoDX.obj 1 0 0 -30 0 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_R4J7V.obj 0 0 65 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_QKZed.obj 0 0 1 0 0 65
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_wFgAM.obj 0 0 1 0 0 65
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_uRXH_.obj 0 0 1 0 0 65
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_UitjY.obj 0 0 1 0 0 65
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_HUTB4.obj 0 0 10 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_t0aPl.obj 0 0 1 0 0 10
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_u6cNO.obj 0 0 1 0 0 10
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_1AlNK.obj 0 0 1 0 0 10
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_fg9er.obj 0 0 1 0 0 10
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_5XGuL.obj 0 0 -35 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_left_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_q8sGe.obj 0 0 1 0 0 -35
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_left_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_cEYV8.obj 0 0 1 0 0 -35
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_white_surface_right_81920.obj_blue /tmp/ILT_11994_Rc4tF/ILT_p6taK.obj 0 0 1 0 0 -35
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm_00100_gray_surface_right_81920.obj_red /tmp/ILT_11994_Rc4tF/ILT_LaYgd.obj 0 0 1 0 0 -35
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_U_8yP.obj 0 30 0 0 1 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_Bpi_b.obj 0 -25 0 0 1 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_iTLvd.obj 0 -90 0 0 1 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_iCw6j.obj 60 0 0 1 0 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_420M5.obj -30 0 0 1 0 0
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_HiQwa.obj 0 0 65 0 0 1
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_H41CL.obj 0 0 10 0 0 1
+make_slice /data/00100/classify/mni_icbm_00100_pve_classify.mnc /tmp/ILT_11994_Rc4tF/ILT_NnTAN.obj 0 0 -35 0 0 1
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_dNGMg.obj 0 30 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT__ABK3.obj 0 1 0 0 30 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_A8f59.obj 0 1 0 0 30 0
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_0OyBL.obj 0 -25 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_4kC_w.obj 0 1 0 0 -25 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_pzkgy.obj 0 1 0 0 -25 0
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_PYLdR.obj 0 -90 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_xGVNV.obj 0 1 0 0 -90 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_rWBjI.obj 0 1 0 0 -90 0
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_4s_n0.obj 60 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_2RuMN.obj 1 0 0 60 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_iiIEY.obj 1 0 0 60 0 0
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_mkLzk.obj -30 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_OVaLl.obj 1 0 0 -30 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_EPv3b.obj 1 0 0 -30 0 0
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_tZlsm.obj 0 0 65 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_c2duG.obj 0 0 1 0 0 65
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_jxK_C.obj 0 0 1 0 0 65
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_p9x8D.obj 0 0 10 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_DT7e2.obj 0 0 1 0 0 10
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_BtnVk.obj 0 0 1 0 0 10
+make_slice /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_jfiNI.obj 0 0 -35 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red_ /tmp/ILT_11994_Rc4tF/ILT_9RyO6.obj 0 0 1 0 0 -35
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_vent.obj_green /tmp/ILT_11994_Rc4tF/ILT_YKtXE.obj 0 0 1 0 0 -35
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_wetbS.obj 0 30 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_qxjdM.obj 0 1 0 0 30 0
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_ADBf7.obj 0 -25 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_3OWdY.obj 0 1 0 0 -25 0
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_KNr4S.obj 0 -90 0 0 1 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_6LiBM.obj 0 1 0 0 -90 0
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_FE571.obj 60 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_m2R0H.obj 1 0 0 60 0 0
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_e_KGh.obj -30 0 0 1 0 0
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_gC_ia.obj 1 0 0 -30 0 0
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_Xo6p0.obj 0 0 65 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_1zahd.obj 0 0 1 0 0 65
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_EOQB4.obj 0 0 10 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_PO8H8.obj 0 0 1 0 0 10
+make_slice /data/00100/final/mni_icbm_00100_t1_final.mnc /tmp/ILT_11994_Rc4tF/ILT_YBPLx.obj 0 0 -35 0 0 1
+plane_polygon_intersect /tmp/create_verify_image_j4eS6/mni_icbm152_t1_tal_nlin_sym_09a_mask.obj_red /tmp/ILT_11994_Rc4tF/ILT_RXu0q.obj 0 0 1 0 0 -35
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_8o0kV.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -152 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_GTgDA.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_mrmQy.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_DnkOW.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_qbine.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_gqgLi.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_ySUi3.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -207 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_ZCkm2.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_3VBi3.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_4JtDU.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_du0s_.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_hebG1.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_pvnAF.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -272 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_vsYT1.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_HUiey.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_7Ok2G.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_vRvLj.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_23O1c.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_ms11d.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 278 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_c5MkA.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_RSBGd.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_GrgQr.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_acFhD.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_UViPp.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_3o4e5.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 188 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_Vdxpz.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_dtBMK.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_eusrY.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_3zMXh.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_MJoDX.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_nlIJb.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 283  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_R4J7V.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_QKZed.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_wFgAM.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_uRXH_.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_UitjY.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_STmDj.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 228  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_HUTB4.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_t0aPl.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_u6cNO.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_1AlNK.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_fg9er.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_mmQwD.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 183  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_5XGuL.obj  -delete_volume 0  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_q8sGe.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_cEYV8.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_p6taK.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_LaYgd.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_JSEeR.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -152 18  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_U_8yP.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_Q2onX.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -207 18  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_Bpi_b.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_uQ3hF.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -272 18  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_iTLvd.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_wxeJl.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 278 -18 18  -window_width 217.831  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_iCw6j.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_RtO3J.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 188 -18 18  -window_width 217.831  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_420M5.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_dyXEj.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 283  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_HiQwa.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_L7GDI.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 228  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_H41CL.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_Tc7Lc.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 183  -window_width 181  -reverse_order_colouring -under black -over white -gray 0 4 /data/00100/classify/mni_icbm_00100_pve_classify.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_NnTAN.obj  -delete_volume 0 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_3jZeN.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -152 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_dNGMg.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT__ABK3.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_A8f59.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_4RuAH.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -207 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_0OyBL.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_4kC_w.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_pzkgy.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_pQuZk.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -272 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_PYLdR.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_xGVNV.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_rWBjI.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_x_6bb.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 278 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_4s_n0.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_2RuMN.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_iiIEY.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_CB5aO.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 188 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_mkLzk.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_OVaLl.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_EPv3b.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_bPGtW.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 283  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_tZlsm.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_c2duG.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_jxK_C.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_pA4TL.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 228  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_p9x8D.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_DT7e2.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_BtnVk.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_zUUK2.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 183  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /tmp/wR2Gm_rNYZ/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_jfiNI.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_9RyO6.obj   -line_width -1 -line_width -1  -line_width 0.5 -line_width 0.5  /tmp/ILT_11994_Rc4tF/ILT_YKtXE.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_VORjj.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -152 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_wetbS.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_qxjdM.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_hPRTb.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -207 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_ADBf7.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_3OWdY.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_M1cjY.rgb -nolight -bg 'black'  -size 172 172  -ortho -view 0 1 0 0 0 1  -eye 0 -272 18  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_KNr4S.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_6LiBM.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_pcY5x.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 278 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_FE571.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_m2R0H.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_YMrFr.rgb -nolight -bg 'black'  -size 207 172  -ortho -view -1 0 0 0 0 1  -eye 188 -18 18  -window_width 217.831   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_e_KGh.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_gC_ia.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_K5NqH.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 283  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_Xo6p0.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_1zahd.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_A1npX.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 228  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_EOQB4.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_PO8H8.obj   -line_width -1 -line_width -1 
+ray_trace -output /tmp/ILT_11994_Rc4tF/ILT_OFGWj.rgb -nolight -bg 'black'  -size 172 207  -ortho -view 0 0 -1 0 1 0  -eye 0 -18 183  -window_width 181   -reverse_order_colouring -under black -over white -gray 0 824528 /data/00100/final/mni_icbm_00100_t1_final.mnc 0 1  /tmp/ILT_11994_Rc4tF/ILT_YBPLx.obj  -delete_volume 0  -line_width 1 -line_width 1  /tmp/ILT_11994_Rc4tF/ILT_RXu0q.obj   -line_width -1 -line_width -1 
+place_images /tmp/ILT_11994_Rc4tF/ILT_PZYHW.rgb 'black'  -size 1471 878  /tmp/ILT_11994_Rc4tF/ILT_8o0kV.rgb 1298.66776315789 27.4901315789473 /tmp/ILT_11994_Rc4tF/ILT_ySUi3.rgb 1123.00328947368 27.4901315789473 /tmp/ILT_11994_Rc4tF/ILT_pvnAF.rgb 947.338815789474 27.4901315789473 /tmp/ILT_11994_Rc4tF/ILT_ms11d.rgb 737.003289473684 27.4901315789473 /tmp/ILT_11994_Rc4tF/ILT_3o4e5.rgb 526.996710526316 27.4901315789473 /tmp/ILT_11994_Rc4tF/ILT_nlIJb.rgb 351.661184210526 9.99013157894734 /tmp/ILT_11994_Rc4tF/ILT_STmDj.rgb 175.996710526316 9.99013157894734 /tmp/ILT_11994_Rc4tF/ILT_mmQwD.rgb 0.33223684210526 9.99013157894734 /tmp/ILT_11994_Rc4tF/ILT_JSEeR.rgb 1298.66776315789 244.496710526316 /tmp/ILT_11994_Rc4tF/ILT_Q2onX.rgb 1123.00328947368 244.496710526316 /tmp/ILT_11994_Rc4tF/ILT_uQ3hF.rgb 947.338815789474 244.496710526316 /tmp/ILT_11994_Rc4tF/ILT_wxeJl.rgb 737.003289473684 244.496710526316 /tmp/ILT_11994_Rc4tF/ILT_RtO3J.rgb 526.996710526316 244.496710526316 /tmp/ILT_11994_Rc4tF/ILT_dyXEj.rgb 351.661184210526 226.996710526316 /tmp/ILT_11994_Rc4tF/ILT_L7GDI.rgb 175.996710526316 226.996710526316 /tmp/ILT_11994_Rc4tF/ILT_Tc7Lc.rgb 0.33223684210526 226.996710526316 /tmp/ILT_11994_Rc4tF/ILT_3jZeN.rgb 1298.66776315789 461.503289473684 /tmp/ILT_11994_Rc4tF/ILT_4RuAH.rgb 1123.00328947368 461.503289473684 /tmp/ILT_11994_Rc4tF/ILT_pQuZk.rgb 947.338815789474 461.503289473684 /tmp/ILT_11994_Rc4tF/ILT_x_6bb.rgb 737.003289473684 461.503289473684 /tmp/ILT_11994_Rc4tF/ILT_CB5aO.rgb 526.996710526316 461.503289473684 /tmp/ILT_11994_Rc4tF/ILT_bPGtW.rgb 351.661184210526 444.003289473684 /tmp/ILT_11994_Rc4tF/ILT_pA4TL.rgb 175.996710526316 444.003289473684 /tmp/ILT_11994_Rc4tF/ILT_zUUK2.rgb 0.33223684210526 444.003289473684 /tmp/ILT_11994_Rc4tF/ILT_VORjj.rgb 1298.66776315789 678.509868421053 /tmp/ILT_11994_Rc4tF/ILT_hPRTb.rgb 1123.00328947368 678.509868421053 /tmp/ILT_11994_Rc4tF/ILT_M1cjY.rgb 947.338815789474 678.509868421053 /tmp/ILT_11994_Rc4tF/ILT_pcY5x.rgb 737.003289473684 678.509868421053 /tmp/ILT_11994_Rc4tF/ILT_YMrFr.rgb 526.996710526316 678.509868421053 /tmp/ILT_11994_Rc4tF/ILT_K5NqH.rgb 351.661184210526 661.009868421053 /tmp/ILT_11994_Rc4tF/ILT_A1npX.rgb 175.996710526316 661.009868421053 /tmp/ILT_11994_Rc4tF/ILT_OFGWj.rgb 0.33223684210526 661.009868421053
+convert /tmp/ILT_11994_Rc4tF/ILT_PZYHW.rgb /data/00100/verify/mni_icbm_00100_verify.png 
+mogrify -stroke green -pointsize 16 -font Helvetica -annotate 0x0+10.3322368421053+9.99013157894734 t1 final image mni_icbm_00100_t1_final.mnc (native at  1.00 x  1.00 x  1.00 mm) (-lsq12) -annotate 0x0+10.3322368421053+226.996710526316 t1 non-linear registration to mni_icbm152_t1_tal_nlin_sym_09a -annotate 0x0+10.3322368421053+444.003289473684 classified image CSF  8.94%  GM 47.91%  WM 40.47%  SC  2.68%
+ -annotate 0x0+10.3322368421053+661.009868421053 white surface (12.79%), gray surface ( 9.15%)
+ /data/00100/verify/mni_icbm_00100_verify.png

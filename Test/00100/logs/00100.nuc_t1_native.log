@@ -1,0 +1,123 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:31:42 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/nuc_inorm_stage /data/00100/native/mni_icbm_00100_t1.mnc /data/00100/native/mni_icbm_00100_t1_nuc.mnc native /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a none 175 200 2.0e-06 1 100
+mincblur -clobber -fwhm 2 -no_apodize /data/00100/native/mni_icbm_00100_t1.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck
+Making byte volume...
+mincmorph -clobber -convolve -kernel /tmp/nuc_inorm_stage-sHwC0t/gradx.kernel /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_blur.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dx.mnc
+mincmorph -clobber -convolve -kernel /tmp/nuc_inorm_stage-sHwC0t/grady.kernel /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_blur.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dy.mnc
+mincmorph -clobber -convolve -kernel /tmp/nuc_inorm_stage-sHwC0t/gradz.kernel /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_blur.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dz.mnc
+minccalc -quiet -clobber -expr sqrt(A[0]*A[0]+A[1]*A[1]+A[2]*A[2]) /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dx.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dy.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dz.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropneck_dmag.mnc
+autocrop -clobber -extend 0,0 0,0 -74,-0 /data/00100/native/mni_icbm_00100_t1.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc
+[autocrop] [root@a04db95c6f84:/] [2026-05-23 04:32:28] /opt/CIVET/Linux-x86_64/bin/mincreshape -clobber /data/00100/native/mni_icbm_00100_t1.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc  -dimrange xspace=0,170 -dimrange zspace=0,182 -dimrange yspace=0,256
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:32:28 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincreshape -clobber /data/00100/native/mni_icbm_00100_t1.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc  -dimrange xspace=0,170 -dimrange zspace=0,182 -dimrange yspace=0,256
+Copying chunks:..........................................................................................................................................................................Done.
+bestlinreg.pl -clobber -lsq12 -nmi /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/nuc_inorm_stage-sHwC0t/native2tal.xfm
+Warning: For optimal results, you should use masking.
+Usage: bestlinreg.pl [options] source.mnc target.mnc output.xfm [output.mnc]
+       bestlinreg.pl -help to list options
+
+-+-------------------------[0]-------------------------
+ | steps:          8 8 8
+ | blur_fwhm:      16
+ | simplex:        32
+ | source:         /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_16_blur.mnc
+ | target:         /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_16_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_0.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 16 /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_16
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 16 /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_16
+Making byte volume...
+minctracc -clobber -nmi -lsq6 -step 8 8 8 -simplex 32 -tol 0.001 -transformation /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_init.xfm /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_16_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_16_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_0.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.12015659
+Final objective function value = -0.12353627
+-+-------------------------[1]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      8
+ | simplex:        16
+ | source:         /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_8_blur.mnc
+ | target:         /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_1.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 8 /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_8
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 8 /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_8
+Making byte volume...
+minctracc -clobber -nmi -lsq7 -step 4 4 4 -simplex 16 -tol 0.0001 -transformation /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_0.xfm /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_8_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_1.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.07693194
+Final objective function value = -0.12490463
+-+-------------------------[2]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      8
+ | simplex:        16
+ | source:         /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_8_blur.mnc
+ | target:         /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2.xfm
+-+-----------------------------------------------------
+
+minctracc -clobber -nmi -lsq12 -step 4 4 4 -simplex 16 -tol 0.0001 -transformation /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_1.xfm /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_8_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_8_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.12490463
+Final objective function value = -0.13896905
+-+-------------------------[3]-------------------------
+ | steps:          4 4 4
+ | blur_fwhm:      4
+ | simplex:        8
+ | source:         /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4_blur.mnc
+ | target:         /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_4_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_3.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 4 /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 4 /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_4
+Making byte volume...
+minctracc -clobber -nmi -lsq12 -step 4 4 4 -simplex 8 -tol 0.0001 -transformation /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2.xfm /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_4_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_3.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.11126178
+Final objective function value = -0.11328103
+-+-------------------------[4]-------------------------
+ | steps:          2 2 2
+ | blur_fwhm:      2
+ | simplex:        4
+ | source:         /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2_blur.mnc
+ | target:         /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_2_blur.mnc
+ | xfm:            /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4.xfm
+-+-----------------------------------------------------
+
+mincblur -clobber -no_apodize -fwhm 2 /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2
+Making byte volume...
+mincblur -clobber -no_apodize -fwhm 2 /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_2
+Making byte volume...
+minctracc -clobber -nmi -lsq12 -step 2 2 2 -simplex 4 -tol 0.0005 -transformation /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_3.xfm /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_2_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/Tmni_icbm152_t1_tal_nlin_sym_09a_2_blur.mnc /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4.xfm
+WARNING: source volume not UNSIGNED_BYTE, will do conversion now.
+WARNING: target volume not UNSIGNED_BYTE, will do conversion now.
+Initial objective function val = -0.09652058
+Final objective function value = -0.09725600
+mv -f /tmp/bestlinreg.pl-ShY_sUDy/St1_cropped_4.xfm /tmp/nuc_inorm_stage-sHwC0t/native2tal.xfm
+mincresample -clobber -quiet -like /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc -nearest -transform /tmp/nuc_inorm_stage-sHwC0t/native2tal.xfm -invert /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc
+mincdefrag /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc 1 6
+Kept total of 1215873 voxels of label 1
+Removed total of 0 voxels of label 1
+dilate_volume /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc 1 6 1
+57027
+nu_correct -clobber -iter 100 -stop 1e-05 -fwhm 0.1 -distance 200 -lambda 2.0e-06 -shrink 4 -mask /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /data/00100/native/mni_icbm_00100_t1_nuc.mnc
+[root@a04db95c6f84:/] [2026-05-23 04:33:37] running:
+  /opt/CIVET/Linux-x86_64/bin/nu_estimate_np_and_em -parzen -log -sharpen 0.1 0.01 -iterations 100 -stop 1e-05 -shrink 4 -auto_mask -nonotify -b_spline 2.0e-06 -distance 200 -mask /tmp/nuc_inorm_stage-sHwC0t/nuc_mask.mnc -quiet -execute -clobber -nokeeptmp -tmpdir /var/tmp/nu_correct_445/ /tmp/nuc_inorm_stage-sHwC0t/t1_cropped.mnc /data/00100/native/mni_icbm_00100_t1_nuc.imp
+
+Number of iterations: 100 
+CV of field change: 2.02591e-05
+mv -f /data/00100/native/mni_icbm_00100_t1_nuc.mnc /tmp/nuc_inorm_stage-sHwC0t/nuc.mnc
+minc_modify_header -sinsert :history="" /tmp/nuc_inorm_stage-sHwC0t/nuc.mnc
+rm -f /data/00100/native/mni_icbm_00100_t1_nuc.imp
+minccalc -clobber -expression if(A[0]<0){out=0;}else{if(A[0]>640122.8363){out=640122.8363;}else{out=A[0];}} /tmp/nuc_inorm_stage-sHwC0t/nuc.mnc /data/00100/native/mni_icbm_00100_t1_nuc.mnc
+Processing:..........................................................................................................................................................................Done
+minc_modify_header -sinsert :history="" /data/00100/native/mni_icbm_00100_t1_nuc.mnc

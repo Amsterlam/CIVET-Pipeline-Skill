@@ -1,0 +1,90 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:47:56 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/cortical_thickness -tlaplace -fwhm 20 -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/thickness/mni_icbm_00100_native_rms_tlaplace_20mm_right.txt
+xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/cortical_thickness_12411//inv_trans.xfm
+transform_objects /data/00100/surfaces/mni_icbm_00100_white_surface_right_81920.obj /var/tmp/cortical_thickness_12411//inv_trans.xfm /var/tmp/cortical_thickness_12411//white_trans.obj
+transform_objects /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /var/tmp/cortical_thickness_12411//inv_trans.xfm /var/tmp/cortical_thickness_12411//gray_trans.obj
+average_surfaces /var/tmp/cortical_thickness_12411//midSurface.obj none none 1 /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//gray_trans.obj
+1:  /var/tmp/cortical_thickness_12411//white_trans.obj
+2:  /var/tmp/cortical_thickness_12411//gray_trans.obj
+Objects output.
+mincresample -quiet /opt/CIVET/Linux-x86_64/bin/../share/ICBM//icbm_template_0.50mm.mnc -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -invert -tfm_input_sampling -step 0.5 0.5 0.5 -clobber /var/tmp/cortical_thickness_12411//laplace_like_file.mnc
+laplacian_initialisation -like /var/tmp/cortical_thickness_12411//laplace_like_file.mnc /var/tmp/cortical_thickness_12411//gray_trans.obj /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//laplace_initial.mnc
+[root@a04db95c6f84:/] [2026-05-23 07:47:58] running:
+  /opt/CIVET/Linux-x86_64/bin/laplacian_initialisation -like /var/tmp/cortical_thickness_12411//laplace_like_file.mnc /var/tmp/cortical_thickness_12411//gray_trans.obj /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//laplace_initial.mnc
+
+[laplacian_initialisation] [root@a04db95c6f84:/] [2026-05-23 07:47:58] /opt/CIVET/Linux-x86_64/bin/create_laplacian_grid /var/tmp/cortical_thickness_12411//laplace_like_file.mnc /var/tmp/cortical_thickness_12411//gray_trans.obj /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//laplace_initial.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:47:58 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/create_laplacian_grid /var/tmp/cortical_thickness_12411//laplace_like_file.mnc /var/tmp/cortical_thickness_12411//gray_trans.obj /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//laplace_initial.mnc
+Created mantle /var/tmp/cortical_thickness_12411//laplace_initial.mnc for Laplacian field
+Elapsed time in laplacian_initialisation (12419) and children:
+5.67 sec (user) + 0.03 sec (system) = 5.7 sec (total)
+laplacian_thickness -h 0.1 -convergence 0.00001 -2nd_rk -max_iterations 300 -object_eval /var/tmp/cortical_thickness_12411//midSurface.obj -from_grid /var/tmp/cortical_thickness_12411//laplace_initial.mnc /var/tmp/cortical_thickness_12411//gray_trans.obj /var/tmp/cortical_thickness_12411//white_trans.obj /var/tmp/cortical_thickness_12411//thickness_uncleaned.txt
+Using integration type: second order Runge-Kutta.
+Relaxing Equation.
+Converging: iteration # 1 with convergence result of 1
+Converging: iteration # 2 with convergence result of 0.380672
+Converging: iteration # 3 with convergence result of 0.249321
+Converging: iteration # 4 with convergence result of 0.18528
+Converging: iteration # 5 with convergence result of 0.144609
+Converging: iteration # 6 with convergence result of 0.114568
+Converging: iteration # 7 with convergence result of 0.0911376
+Converging: iteration # 8 with convergence result of 0.07246
+Converging: iteration # 9 with convergence result of 0.0576885
+Converging: iteration # 10 with convergence result of 0.046071
+Converging: iteration # 11 with convergence result of 0.0368778
+Converging: iteration # 12 with convergence result of 0.0294188
+Converging: iteration # 13 with convergence result of 0.0233646
+Converging: iteration # 14 with convergence result of 0.0185306
+Converging: iteration # 15 with convergence result of 0.0147276
+Converging: iteration # 16 with convergence result of 0.011774
+Converging: iteration # 17 with convergence result of 0.00947536
+Converging: iteration # 18 with convergence result of 0.00764853
+Converging: iteration # 19 with convergence result of 0.00619185
+Converging: iteration # 20 with convergence result of 0.00502317
+Converging: iteration # 21 with convergence result of 0.00408484
+Converging: iteration # 22 with convergence result of 0.00332384
+Converging: iteration # 23 with convergence result of 0.00270356
+Converging: iteration # 24 with convergence result of 0.00220264
+Converging: iteration # 25 with convergence result of 0.00179506
+Converging: iteration # 26 with convergence result of 0.00146387
+Converging: iteration # 27 with convergence result of 0.00119468
+Converging: iteration # 28 with convergence result of 0.000975378
+Converging: iteration # 29 with convergence result of 0.00079677
+Converging: iteration # 30 with convergence result of 0.000650312
+Converging: iteration # 31 with convergence result of 0.000531918
+Converging: iteration # 32 with convergence result of 0.00043498
+Converging: iteration # 33 with convergence result of 0.000355803
+Converging: iteration # 34 with convergence result of 0.000290929
+Converging: iteration # 35 with convergence result of 0.000237929
+Converging: iteration # 36 with convergence result of 0.000194724
+Converging: iteration # 37 with convergence result of 0.000159483
+Converging: iteration # 38 with convergence result of 0.000130405
+Converging: iteration # 39 with convergence result of 0.000106669
+Converging: iteration # 40 with convergence result of 8.73157e-05
+Converging: iteration # 41 with convergence result of 7.15048e-05
+Converging: iteration # 42 with convergence result of 5.85851e-05
+Converging: iteration # 43 with convergence result of 4.79565e-05
+Converging: iteration # 44 with convergence result of 3.92751e-05
+Converging: iteration # 45 with convergence result of 3.21526e-05
+Converging: iteration # 46 with convergence result of 2.63263e-05
+Converging: iteration # 47 with convergence result of 2.15621e-05
+Converging: iteration # 48 with convergence result of 1.76567e-05
+Converging: iteration # 49 with convergence result of 1.44574e-05
+Converging: iteration # 50 with convergence result of 1.18333e-05
+Converging: iteration # 51 with convergence result of 9.68555e-06
+Creating normalised gradients.
+Beginning computation of thicknesses.
+Setting up surface projections...
+  Computing at each vertex
+Computing streamlines: ........................................................vertex_stats -replace_nans /var/tmp/cortical_thickness_12411//thickness_uncleaned.txt /data/00100/thickness/mni_icbm_00100_native_rms_tlaplace_20mm_right.txt
+STATS:
+  # points = 40962
+  # used   = 40962
+  # NaN    = 0
+  # inval  = 433
+  mean     = 2.98635
+  std      = 0.746916
+depth_potential -smooth 20 /data/00100/thickness/mni_icbm_00100_native_rms_tlaplace_20mm_right.txt /var/tmp/cortical_thickness_12411//midSurface.obj /var/tmp/cortical_thickness_12411//thickness_blurred.mnc
+mv -f /var/tmp/cortical_thickness_12411//thickness_blurred.mnc /data/00100/thickness/mni_icbm_00100_native_rms_tlaplace_20mm_right.txt
+Elapsed time in cortical_thickness (12411) and children:
+94 sec (user) + 0.34 sec (system) = 94.34 sec (total)

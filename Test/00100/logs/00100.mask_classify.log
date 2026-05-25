@@ -1,0 +1,136 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:43 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/classify_clean -clobber -clean_tags -mask_source -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -mask_classified -mask_tag -tagdir /opt/CIVET/Linux-x86_64/share/classify/ -tagfile ntags_1000_prob_90_nobg.tag -bgtagfile ntags_1000_bg.tag -tag_transform /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/classify/mni_icbm_00100_cls_clean.mnc
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:43] /opt/CIVET/Linux-x86_64/bin/transform_tags /opt/CIVET/Linux-x86_64/share/classify//ntags_1000_prob_90_nobg.tag /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /var/tmp/classify_clean_5102/nltransf_tag.tag invert
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:43 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/transform_tags /opt/CIVET/Linux-x86_64/share/classify//ntags_1000_prob_90_nobg.tag /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /var/tmp/classify_clean_5102/nltransf_tag.tag invert
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:43] /opt/CIVET/Linux-x86_64/bin/transform_tags /opt/CIVET/Linux-x86_64/share/classify//ntags_1000_bg.tag /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /var/tmp/classify_clean_5102/nltransf_bgtag.tag invert
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:43 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/transform_tags /opt/CIVET/Linux-x86_64/share/classify//ntags_1000_bg.tag /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm /var/tmp/classify_clean_5102/nltransf_bgtag.tag invert
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:43] /opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/nltransf_tag.tag -newtag /var/tmp/classify_clean_5102/masked_standard.tag -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -maskbinvalue 1
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:43 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/nltransf_tag.tag -newtag /var/tmp/classify_clean_5102/masked_standard.tag -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -maskbinvalue 1
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:44] /opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -mult /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:44 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincmath -verbose -clobber -mult /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc
+Processing:.....................................................................................................................................................................................Done
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:44] /opt/CIVET/Linux-x86_64/bin/classify -verbose -clobber -nocache -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -user_mask_value 0.5 -min -tagfile /var/tmp/classify_clean_5102/masked_standard.tag -fuzzy all -fpath /var/tmp/classify_clean_5102/ -fprefix mni_icbm_00100_t1_final_masked_fuzzy /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:44 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/classify -verbose -clobber -nocache -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -user_mask_value 0.5 -min -tagfile /var/tmp/classify_clean_5102/masked_standard.tag -fuzzy all -fpath /var/tmp/classify_clean_5102/ -fprefix mni_icbm_00100_t1_final_masked_fuzzy /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy.mnc
+Training samples ... 
+Generating mean feature matrix ...
+
+Creating output volume
+*************************************************************************************************************************************************************************************Loading volume /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc
+Loading  tagfile /var/tmp/classify_clean_5102/masked_standard.tag
+Creating feature matrix from tagfile
+Loading mask volume /data/00100/mask/mni_icbm_00100_skull_mask.mnc
+create_fuzzy_volume[k] = 1
+creating fuzzy volume for class 1
+create_fuzzy_volume[k] = 1
+creating fuzzy volume for class 2
+create_fuzzy_volume[k] = 1
+creating fuzzy volume for class 3
+Classifying volume... 
+
+Writing classified volume /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy.mnc to file ...
+Writing fuzzy volume /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_1.mnc to file ...
+Writing fuzzy volume /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_2.mnc to file ...
+Writing fuzzy volume /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_3.mnc to file ...
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:46] /opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/masked_standard.tag -newtag /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_cleaned.tag -mode 110 -threshold 0.7 -difference 0.3 -comment '-mode 110 -threshold 0.7 -difference 0.3' /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_1.mnc 1 /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_2.mnc 2 /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_3.mnc 3
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:46 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/masked_standard.tag -newtag /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_cleaned.tag -mode 110 -threshold 0.7 -difference 0.3 -comment -mode 110 -threshold 0.7 -difference 0.3 /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_1.mnc 1 /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_2.mnc 2 /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked_fuzzy_3.mnc 3
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:47] /opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_cleaned.tag -newtag /var/tmp/classify_clean_5102/masked_custom.tag -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -maskbinvalue 1
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:47 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/cleantag -oldtag /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_cleaned.tag -newtag /var/tmp/classify_clean_5102/masked_custom.tag -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -maskbinvalue 1
+[classify_clean] [root@a04db95c6f84:/] [2026-05-23 05:00:47] /opt/CIVET/Linux-x86_64/bin/classify -verbose -clobber -nocache -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -user_mask_value 0.5 -nocache -ann -tagfile /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_custom.tag /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc /data/00100/classify/mni_icbm_00100_cls_clean.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:00:47 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/classify -verbose -clobber -nocache -mask /data/00100/mask/mni_icbm_00100_skull_mask.mnc -user_mask_value 0.5 -nocache -ann -tagfile /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_custom.tag /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc /data/00100/classify/mni_icbm_00100_cls_clean.mnc
+tag 0 is not in the volume - ignoring
+tag 1 is not in the volume - ignoring
+Loading volume /var/tmp/classify_clean_5102//mni_icbm_00100_t1_final_masked.mnc
+Loading  tagfile /var/tmp/classify_clean_5102/mni_icbm_00100_t1_final_masked_fuzzy_custom.tag
+Creating feature matrix from tagfile
+No parameters specified - using defaults
+learning_rate:     0.8
+momentum:          0.3
+temperature:       1
+num_of_cycles:     500
+max_error:         0
+max_d_error:       1e-06
+shuffle_interval:  4294967294
+layers:            3 1 10 4
+min_input:         -1
+max_input:         1
+min_target:        0.1
+max_target:        0.9
+input_maps:        1
+3.20383e-06 -1
+Remapping feature matrix...Done
+Shuffling training set...Done
+Cycle: 1 error: 0.0392173
+Cycle: 2 error: 0.0108448
+Cycle: 3 error: 0.00894722
+Cycle: 4 error: 0.00658178
+Cycle: 5 error: 0.00629842
+Cycle: 6 error: 0.00619591
+Cycle: 7 error: 0.00610874
+Cycle: 8 error: 0.00603824
+Cycle: 9 error: 0.00597428
+Cycle: 10 error: 0.00591869
+Cycle: 11 error: 0.00586669
+Cycle: 12 error: 0.00582327
+Cycle: 13 error: 0.00578279
+Cycle: 14 error: 0.00574946
+Cycle: 15 error: 0.00572098
+Cycle: 16 error: 0.00569267
+Cycle: 17 error: 0.00566713
+Cycle: 18 error: 0.00564862
+Cycle: 19 error: 0.00563097
+Cycle: 20 error: 0.00561316
+Cycle: 21 error: 0.00559655
+Cycle: 22 error: 0.00558235
+Cycle: 23 error: 0.0055712
+Cycle: 24 error: 0.00555675
+Cycle: 25 error: 0.00554536
+Shuffling training set...Done
+Cycle: 26 error: 0.00555381
+Cycle: 27 error: 0.00556934
+Cycle: 28 error: 0.00556045
+Cycle: 29 error: 0.00555056
+Cycle: 30 error: 0.00554654
+Cycle: 31 error: 0.00553951
+Cycle: 32 error: 0.00553168
+Cycle: 33 error: 0.00552382
+Cycle: 34 error: 0.00551865
+Cycle: 35 error: 0.00551251
+Cycle: 36 error: 0.00550832
+Cycle: 37 error: 0.0055007
+Cycle: 38 error: 0.0054956
+Cycle: 39 error: 0.0054911
+Cycle: 40 error: 0.00548553
+Cycle: 41 error: 0.00548161
+Cycle: 42 error: 0.00547721
+Cycle: 43 error: 0.00547222
+Cycle: 44 error: 0.00546974
+Cycle: 45 error: 0.00546638
+Cycle: 46 error: 0.00546185
+Cycle: 47 error: 0.00545889
+Cycle: 48 error: 0.0054546
+Cycle: 49 error: 0.00545145
+Cycle: 50 error: 0.00544849
+Shuffling training set...Done
+Cycle: 51 error: 0.00537918
+Cycle: 52 error: 0.00537155
+Cycle: 53 error: 0.00536567
+Cycle: 54 error: 0.00536399
+Cycle: 55 error: 0.00536295
+Cycle: 56 error: 0.00536174
+Cycle: 57 error: 0.00535816
+Cycle: 58 error: 0.00535793
+Creating output volume
+*************************************************************************************************************************************************************************************Loading mask volume /data/00100/mask/mni_icbm_00100_skull_mask.mnc
+Classifying volume... 
+
+Writing classified volume /data/00100/classify/mni_icbm_00100_cls_clean.mnc to file ...
+Elapsed time in classify_clean (5102) and children:
+4.93 sec (user) + 0.09 sec (system) = 5.02 sec (total)

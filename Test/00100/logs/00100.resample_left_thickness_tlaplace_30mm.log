@@ -1,0 +1,8 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:49:55 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/surface-resample /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_left.obj /data/00100/surfaces/mni_icbm_00100_mid_surface_left_81920.obj /data/00100/thickness/mni_icbm_00100_native_rms_tlaplace_30mm_left.txt /data/00100/transforms/surfreg/mni_icbm_00100_left_surfmap.sm /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tlaplace_30mm_left.txt
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.

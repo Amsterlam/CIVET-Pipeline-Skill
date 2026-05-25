@@ -1,0 +1,19 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:49:33 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/cortical_thickness -tlink -fwhm 30 -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/thickness/mni_icbm_00100_native_rms_tlink_30mm_left.txt
+xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/cortical_thickness_12441//inv_trans.xfm
+transform_objects /data/00100/surfaces/mni_icbm_00100_white_surface_left_81920.obj /var/tmp/cortical_thickness_12441//inv_trans.xfm /var/tmp/cortical_thickness_12441//white_trans.obj
+transform_objects /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /var/tmp/cortical_thickness_12441//inv_trans.xfm /var/tmp/cortical_thickness_12441//gray_trans.obj
+average_surfaces /var/tmp/cortical_thickness_12441//midSurface.obj none none 1 /var/tmp/cortical_thickness_12441//white_trans.obj /var/tmp/cortical_thickness_12441//gray_trans.obj
+1:  /var/tmp/cortical_thickness_12441//white_trans.obj
+2:  /var/tmp/cortical_thickness_12441//gray_trans.obj
+Objects output.
+dump_rms /var/tmp/cortical_thickness_12441//white_trans.obj /var/tmp/cortical_thickness_12441//gray_trans.obj /data/00100/thickness/mni_icbm_00100_native_rms_tlink_30mm_left.txt
+Rms over the 40962 points: 3.45782
+Average           dist: 3.30494
+Std dev           dist: 1.01683
+Min               dist: 0.736475
+Max               dist: 14.0721
+depth_potential -smooth 30 /data/00100/thickness/mni_icbm_00100_native_rms_tlink_30mm_left.txt /var/tmp/cortical_thickness_12441//midSurface.obj /var/tmp/cortical_thickness_12441//thickness_blurred.mnc
+mv -f /var/tmp/cortical_thickness_12441//thickness_blurred.mnc /data/00100/thickness/mni_icbm_00100_native_rms_tlink_30mm_left.txt
+Elapsed time in cortical_thickness (12441) and children:
+3.85 sec (user) + 0.04 sec (system) = 3.89 sec (total)

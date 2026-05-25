@@ -1,0 +1,40 @@
+Options for CIVET-2.1.1:
+N3 distance is 200mm
+N3 damping is 2.0e-06mm
+Head height for neck cropping is 175mm
+Linear registration type is -lsq12
+Model for linear registration is
+  /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a
+Model for non-linear registration is
+  /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a
+Template for image-processing is
+  /opt/CIVET/Linux-x86_64/share/ICBM//icbm_template_1.00mm.mnc
+Interpolation method from native to stereotaxic is trilinear
+Surface mask for QC verify image is
+  /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_mask.obj
+Brain masking is t1only
+Classification is t1only
+PVE iterative correction to mean and variance is ON
+Cerebellum and brainstem will be masked during calculation of thresholds in PVE
+Sub-cortical SC class will be created in PVE
+Hippocampus/amygdala will be masked for surface extraction
+White surface gradient correction is ON
+Lo-res surface extraction
+Cortical thickness using tlaplace, blurred at 30mm
+Cortical thickness using tlaplace, blurred at 20mm
+Cortical thickness using tfs, blurred at 30mm
+Cortical thickness using tfs, blurred at 20mm
+Cortical thickness using tlink, blurred at 30mm
+Cortical thickness using tlink, blurred at 20mm
+Surface area blurred at 40mm
+Surface volume blurred at 40mm
+Model for left surface registration is
+  /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_left.obj
+Model for right surface registration is
+  /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_right.obj
+Left surface parcellation atlas is
+  /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/lobes/icbm_avg_mid_sym_mc_atlas_left.txt
+Right surface parcellation atlas is
+  /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/lobes/icbm_avg_mid_sym_mc_atlas_right.txt
+VBM analysis with volumetric blurring 8mm,
+  without symmetry maps, with cerebellum

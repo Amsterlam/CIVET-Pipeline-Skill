@@ -1,0 +1,2 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 05:01:03 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincresample -clobber -quiet -like /data/00100/classify/mni_icbm_00100_cls_clean.mnc -transform /data/00100/transforms/nonlinear/mni_icbm_00100_nlfit_It.xfm -nearest -invert /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/Cerebellum_Ventricles_SubCortical_Mask-2009s.mnc /data/00100/temp/mni_icbm_00100_subcortical_mask.mnc

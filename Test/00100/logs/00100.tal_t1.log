@@ -1,0 +1,3 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:36:34 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/mincresample -clobber -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -like /opt/CIVET/Linux-x86_64/share/ICBM//icbm_template_1.00mm.mnc -trilinear /data/00100/native/mni_icbm_00100_t1.mnc /data/00100/final/mni_icbm_00100_t1_tal.mnc
+Transforming slices:.....................................................................................................................................................................................Done

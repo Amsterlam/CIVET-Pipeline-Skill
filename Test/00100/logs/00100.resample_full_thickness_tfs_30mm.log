@@ -1,0 +1,2 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:50:47 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/objconcat /data/00100/surfaces/mni_icbm_00100_mid_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_mid_surface_right_81920.obj /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tfs_30mm_left.txt /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tfs_30mm_right.txt none /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tfs_30mm.txt

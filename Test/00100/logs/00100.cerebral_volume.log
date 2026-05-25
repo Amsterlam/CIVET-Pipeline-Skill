@@ -1,0 +1,20 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:41:07 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/cerebral_volume /data/00100/temp/mni_icbm_00100_final_classify.mnc /data/00100/temp/mni_icbm_00100_final_callosum.mnc /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /data/00100/thickness/mni_icbm_00100_cerebral_volume.dat
+objconcat /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj none none /tmp/cerebral_volume-5qkatJwp/gray_surface_full.obj none
+minccalc -clobber -expression if(A[1]>0.5){out=3}else{out=A[0]} /data/00100/temp/mni_icbm_00100_final_classify.mnc /data/00100/temp/mni_icbm_00100_final_callosum.mnc /tmp/cerebral_volume-5qkatJwp/cls_fixed.mnc
+Processing:.....................................................................................................................................................................................Done
+compute_icbm_vols -clobber -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -invert -surface_mask /tmp/cerebral_volume-5qkatJwp/gray_surface_full.obj /tmp/cerebral_volume-5qkatJwp/cls_fixed.mnc /data/00100/thickness/mni_icbm_00100_cerebral_volume.dat
+[root@a04db95c6f84:/] [2026-05-23 07:41:08] running:
+  /opt/CIVET/Linux-x86_64/bin/compute_icbm_vols -clobber -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -invert -surface_mask /tmp/cerebral_volume-5qkatJwp/gray_surface_full.obj /tmp/cerebral_volume-5qkatJwp/cls_fixed.mnc /data/00100/thickness/mni_icbm_00100_cerebral_volume.dat
+
+Creating mask...
+[compute_icbm_vols] [root@a04db95c6f84:/] [2026-05-23 07:41:08] /opt/CIVET/Linux-x86_64/bin/surface_mask2 /tmp/cerebral_volume-5qkatJwp/cls_fixed.mnc /tmp/cerebral_volume-5qkatJwp/gray_surface_full.obj /var/tmp/compute_icbm_vols_11640//masked_gray_surface_full.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:41:08 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/surface_mask2 /tmp/cerebral_volume-5qkatJwp/cls_fixed.mnc /tmp/cerebral_volume-5qkatJwp/gray_surface_full.obj /var/tmp/compute_icbm_vols_11640//masked_gray_surface_full.mnc
+[compute_icbm_vols] [root@a04db95c6f84:/] [2026-05-23 07:41:10] /opt/CIVET/Linux-x86_64/bin/xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/compute_icbm_vols_11640/mni_icbm_00100_t1_tal.xfm_inv
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:41:10 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/compute_icbm_vols_11640/mni_icbm_00100_t1_tal.xfm_inv
+Elapsed time in compute_icbm_vols (11640) and children:
+1.68 sec (user) + 0.02 sec (system) = 1.7 sec (total)
+Elapsed time in cerebral_volume (11635) and children:
+2.57 sec (user) + 0.04 sec (system) = 2.61 sec (total)

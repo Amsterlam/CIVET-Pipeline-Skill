@@ -1,0 +1,2 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:50:01 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/cortical_area_stats /data/00100/surfaces/mni_icbm_00100_mid_surface_rsl_right_81920.obj /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_right.obj /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm 40 /data/00100/surfaces/mni_icbm_00100_mid_surface_rsl_right_native_area_40mm.txt

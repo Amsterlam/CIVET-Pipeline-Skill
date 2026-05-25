@@ -1,0 +1,17 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:30:00 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/compute_icbm_vols -clobber -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -invert -surface_mask /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj:/data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/classify/mni_icbm_00100_cls_volumes.dat
+[root@a04db95c6f84:/] [2026-05-23 07:30:00] running:
+  /opt/CIVET/Linux-x86_64/bin/compute_icbm_vols -clobber -transform /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm -invert -surface_mask /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj:/data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj /data/00100/classify/mni_icbm_00100_pve_classify.mnc /data/00100/classify/mni_icbm_00100_cls_volumes.dat
+
+Creating mask...
+[compute_icbm_vols] [root@a04db95c6f84:/] [2026-05-23 07:30:00] /opt/CIVET/Linux-x86_64/bin/objconcat /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj none none /var/tmp/compute_icbm_vols_10744//obj_mask_concat.obj none
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:30:00 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/objconcat /data/00100/surfaces/mni_icbm_00100_gray_surface_left_81920.obj /data/00100/surfaces/mni_icbm_00100_gray_surface_right_81920.obj none none /var/tmp/compute_icbm_vols_10744//obj_mask_concat.obj none
+[compute_icbm_vols] [root@a04db95c6f84:/] [2026-05-23 07:30:00] /opt/CIVET/Linux-x86_64/bin/surface_mask2 /data/00100/classify/mni_icbm_00100_pve_classify.mnc /var/tmp/compute_icbm_vols_10744//obj_mask_concat.obj /var/tmp/compute_icbm_vols_10744//masked_obj_mask_concat.mnc
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:30:00 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/surface_mask2 /data/00100/classify/mni_icbm_00100_pve_classify.mnc /var/tmp/compute_icbm_vols_10744//obj_mask_concat.obj /var/tmp/compute_icbm_vols_10744//masked_obj_mask_concat.mnc
+[compute_icbm_vols] [root@a04db95c6f84:/] [2026-05-23 07:30:02] /opt/CIVET/Linux-x86_64/bin/xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/compute_icbm_vols_10744/mni_icbm_00100_t1_tal.xfm_inv
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:30:02 UTC 2026
+/opt/CIVET/Linux-x86_64/bin/xfminvert /data/00100/transforms/linear/mni_icbm_00100_t1_tal.xfm /var/tmp/compute_icbm_vols_10744/mni_icbm_00100_t1_tal.xfm_inv
+Elapsed time in compute_icbm_vols (10744) and children:
+2.08 sec (user) + 0.05 sec (system) = 2.13 sec (total)

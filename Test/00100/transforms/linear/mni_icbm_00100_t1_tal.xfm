@@ -1,0 +1,9 @@
+MNI Transform File
+%Sat May 23 04:36:02 2026>>> minctracc -clobber -nmi -lsq12 -step 2 2 2 -simplex 4 -tol 0.0005 -transformation /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_3.xfm -model_mask /opt/CIVET/Linux-x86_64/share/mni-models/mni_icbm152_t1_tal_nlin_sym_09a_mask.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_2_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Tmni_icbm152_t1_tal_nlin_sym_09a_2_blur.mnc /tmp/bestlinreg.pl-tBZJJ1cZ/Smni_icbm_00100_t1_nuc_4.xfm
+%(Package mni_autoreg 0.99.7, compiled by @fb0b59dff627 (x86_64-pc-linux-gnu) on Mon Dec 19 17:42:37 UTC 2022)
+
+Transform_Type = Linear;
+Linear_Transform =
+ 1.14900267124176 0.0215923432260752 0.0284682605415583 1.3424379825592
+ -0.000781846232712269 1.06896317005157 -0.158807158470154 -48.3162002563477
+ -0.0399337708950043 0.134297102689743 1.19787967205048 -9.42995452880859;

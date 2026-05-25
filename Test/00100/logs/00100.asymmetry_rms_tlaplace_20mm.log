@@ -1,0 +1,2 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:50:56 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/asymmetry_cortical_thickness -clobber /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tlaplace_20mm_left.txt /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tlaplace_20mm_right.txt /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tlaplace_20mm_asym_hemi.txt /data/00100/thickness/mni_icbm_00100_native_rms_rsl_tlaplace_20mm_asym.txt

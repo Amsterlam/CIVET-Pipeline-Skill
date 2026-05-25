@@ -1,0 +1,44 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 04:41:05 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/remove_skull t1only /data/00100/final/mni_icbm_00100_t1_final.mnc /data/00100/final/mni_icbm_00100_t2_final.mnc /data/00100/final/mni_icbm_00100_pd_final.mnc /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_headmask.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc
+mincresample -like /data/00100/final/mni_icbm_00100_t1_final.mnc -nearest_neighbour /opt/CIVET/Linux-x86_64/share/mni-models//mni_icbm152_t1_tal_nlin_sym_09a_headmask.mnc /var/tmp/remove_skull_4970//nuc_mask.mnc
+Transforming slices:.....................................................................................................................................................................................Done
+minccalc -clobber -quiet -expression if(A[1]<0.5&&A[0]<62027.36315){A[0]/2.0}else{A[0]} /data/00100/final/mni_icbm_00100_t1_final.mnc /var/tmp/remove_skull_4970//nuc_mask.mnc /var/tmp/remove_skull_4970//t1_nobg.mnc
+mincbet /var/tmp/remove_skull_4970//t1_nobg.mnc /var/tmp/remove_skull_4970//bet_t1 -n -m -h 1.15 -f 0.50
+hist_min=0.000000 thresh2=13942.205078 thresh=56465.929688 threshWM=547231.500000 thresh98=589058.125000 hist_max=697110.252191
+THRESHOLD 56465.929688
+MEDIANVAL 385501.968750
+CofG (77.600905,106.714645,90.116858) mm
+radius correction is 1.03578
+RADIUS 97.365807
+UPPER THRESHOLD 466366.734375
+self-intersection total (17) after 500 iterations = 131.800073 (threshold=100.000000)
+self-intersection total (202) after 1000 iterations = 8943.253935 (threshold=100.000000)
+self-intersection total (1) after 1500 iterations = 3.486867 (threshold=100.000000)
+self-intersection total (3) after 2000 iterations = 12.539456 (threshold=100.000000)
+thus will rerun with higher smoothness constraint
+CofG (82.119750,102.970380,89.775164) mm
+self-intersection total (13) after 500 iterations = 177.707398 (threshold=100.000000)
+self-intersection total (32) after 1000 iterations = 354.241799 (threshold=100.000000)
+self-intersection total (0) after 1500 iterations = 0.000000 (threshold=100.000000)
+self-intersection total (0) after 2000 iterations = 0.000000 (threshold=100.000000)
+thus will rerun with higher smoothness constraint
+CofG (82.129668,102.923734,89.768403) mm
+self-intersection total (0) after 500 iterations = 0.000000 (threshold=100.000000)
+self-intersection total (1) after 1000 iterations = 5.021243 (threshold=100.000000)
+self-intersection total (0) after 1500 iterations = 0.000000 (threshold=100.000000)
+self-intersection total (0) after 2000 iterations = 0.000000 (threshold=100.000000)
+mv -f /var/tmp/remove_skull_4970//bet_t1_mask.mnc /var/tmp/remove_skull_4970//bet_mask.mnc
+dilate_volume /var/tmp/remove_skull_4970//bet_mask.mnc /var/tmp/remove_skull_4970//bet_filled.mnc 1 6 1
+79498
+mincdefrag /var/tmp/remove_skull_4970//bet_filled.mnc /var/tmp/remove_skull_4970//bet_filled.mnc 0 6
+Kept total of 5084758 voxels of label 0
+Removed total of 0 voxels of label 0
+dilate_volume /var/tmp/remove_skull_4970//bet_filled.mnc /var/tmp/remove_skull_4970//bet_filled.mnc 0 6 2
+78299
+76893
+minccalc -clobber -unsigned -byte -expression if(A[0]+A[1]>0.5){out=1;}else{out=0;} /var/tmp/remove_skull_4970//bet_mask.mnc /var/tmp/remove_skull_4970//bet_filled.mnc /var/tmp/remove_skull_4970//bet_mask_temp.mnc
+Processing:.....................................................................................................................................................................................Done
+mincresample -clobber -unsigned -byte -nearest_neighbour -like /data/00100/final/mni_icbm_00100_t1_final.mnc /var/tmp/remove_skull_4970//bet_mask_temp.mnc /data/00100/mask/mni_icbm_00100_skull_mask.mnc
+Transforming slices:.....................................................................................................................................................................................Done
+Elapsed time in remove_skull (4970) and children:
+16.92 sec (user) + 0.07 sec (system) = 16.99 sec (total)

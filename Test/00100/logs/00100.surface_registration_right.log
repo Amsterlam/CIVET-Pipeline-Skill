@@ -1,0 +1,646 @@
+Start running on: Linux a04db95c6f84 6.12.5-linuxkit at Sat May 23 07:30:02 UTC 2026
+/opt/CIVET/Linux-x86_64/CIVET-2.1.1/progs/bestsurfreg.pl -clobber -min_control_mesh 5120 -max_control_mesh 81920 -blur_coef 1.5 -mode stiff -neighbourhood_radius 2.8 /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_right.obj /data/00100/surfaces/mni_icbm_00100_mid_surface_right_81920.obj /data/00100/transforms/surfreg/mni_icbm_00100_right_surfmap.sm
+Tetrahedron output.
+Flipping /data/00100/surfaces/mni_icbm_00100_mid_surface_right_81920.obj for proper orientation...
+Tetrahedron output.
+Flipping /opt/CIVET/Linux-x86_64/CIVET-2.1.1/models/icbm/icbm_avg_mid_sym_mc_right.obj for proper orientation...
+
+-+-------------------------[0]-------------------------
+ | control mesh size:              320
+ | target mesh size:               5120
+-+-----------------------------------------------------
+
+Tetrahedron output.
+Tetrahedron output.
+
+-+-------------------------[1]-------------------------
+ | control mesh size:              1280
+ | target mesh size:               5120
+-+-----------------------------------------------------
+
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 162
+Number of vertices in control mesh = 642
+Number of target vertices in input smap file = 2562
+Number of vertices in target mesh = 2562
+  control of smap will be refined by 1 level
+  No refinement in target size of smap.
+Refining map.
+
+-+-------------------------[2]-------------------------
+ | control mesh size:              5120
+ | target mesh size:               20480
+ | search radius:                  0.15
+ | depth potential alpha:          0.05
+ | penalty ratio:                  0.025
+ | source fwhm:                    24.9163543438415 mm
+ | target fwhm:                    24.9163543438415 mm
+ | max neighbourhood radius:       2.8
+ | convergence params:             2:0.0001
+-+-----------------------------------------------------
+
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 642
+Number of vertices in control mesh = 2562
+Number of target vertices in input smap file = 2562
+Number of vertices in target mesh = 10242
+  control of smap will be refined by 1 level
+  target of smap will be refined by 1 level
+Refining map.
+Tetrahedron output.
+Tetrahedron output.
+Iteration 1  Res 1
+Iteration 11  Res 0.43017
+Iteration 21  Res 0.121702
+Iteration 31  Res 0.0375949
+Iteration 41  Res 0.0118417
+Iteration 51  Res 0.00385157
+Iteration 61  Res 0.00127756
+Iteration 71  Res 0.000428595
+Iteration 81  Res 0.000146461
+Iteration 91  Res 5.08037e-05
+Iteration 101  Res 1.79149e-05
+Iteration 111  Res 6.35624e-06
+Iteration 121  Res 2.29709e-06
+Iteration 131  Res 8.31491e-07
+Iteration 141  Res 3.011e-07
+Iteration 151  Res 1.10352e-07
+Iteration 161  Res 4.04769e-08
+Iteration 171  Res 1.50172e-08
+Iteration 181  Res 5.56592e-09
+Iteration 191  Res 2.06506e-09
+Iteration 201  Res 7.71866e-10
+Iteration 211  Res 2.8802e-10
+Iteration 221  Res 1.08076e-10
+Last iteration 222  Res 9.78197e-11
+Iteration 1  Res 1
+Iteration 11  Res 0.393758
+Iteration 21  Res 0.124776
+Iteration 31  Res 0.041093
+Iteration 41  Res 0.0138584
+Iteration 51  Res 0.00474501
+Iteration 61  Res 0.00166128
+Iteration 71  Res 0.0005804
+Iteration 81  Res 0.00020196
+Iteration 91  Res 7.15245e-05
+Iteration 101  Res 2.57498e-05
+Iteration 111  Res 9.45848e-06
+Iteration 121  Res 3.46913e-06
+Iteration 131  Res 1.29375e-06
+Iteration 141  Res 4.74885e-07
+Iteration 151  Res 1.75191e-07
+Iteration 161  Res 6.40329e-08
+Iteration 171  Res 2.31483e-08
+Iteration 181  Res 8.76925e-09
+Iteration 191  Res 3.55011e-09
+Iteration 201  Res 1.49326e-09
+Iteration 211  Res 6.16841e-10
+Iteration 221  Res 2.51156e-10
+Iteration 231  Res 9.94067e-11
+Last iteration 231  Res 9.94067e-11
+Tetrahedron output.
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 2562
+Number of vertices in control mesh = 10242
+Number of target vertices in input smap file = 10242
+Number of vertices in target mesh = 10242
+  control of smap will be refined by 1 level
+  No refinement in target size of smap.
+Refining map.
+Number of control vertices in input smap file = 10242
+Number of vertices in control mesh = 10242
+Number of target vertices in input smap file = 10242
+Number of vertices in target mesh = 10242
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Fit Diagnostics,iteration: 0, Field Dif:946.698986506001 
+Fit Diagnostics,Iteration:   1, Fitting: 0.00362804, Smoothing: 0.00145181, Movement: 0.00358665, Error:0.66786222, Res:1.00000000
+Fit Diagnostics,Iteration:   2, Fitting: 0.00343754, Smoothing: 0.00141683, Movement: 0.00303264, Error:0.33553976, Res:0.84553553
+Fit Diagnostics,Iteration:   3, Fitting: 0.00321748, Smoothing: 0.00148057, Movement: 0.00261959, Error:0.00307963, Res:0.73037235
+Fit Diagnostics,Iteration:   4, Fitting: 0.00298651, Smoothing: 0.00154999, Movement: 0.00225569, Error:0.00263597, Res:0.62891277
+Fit Diagnostics,Iteration:   5, Fitting: 0.00277959, Smoothing: 0.00161265, Movement: 0.00193687, Error:0.00227072, Res:0.54002203
+Fit Diagnostics,Iteration:   6, Fitting: 0.00263106, Smoothing: 0.00166424, Movement: 0.00168522, Error:0.00195926, Res:0.46985906
+Fit Diagnostics,Iteration:   7, Fitting: 0.00245440, Smoothing: 0.00169639, Movement: 0.00142509, Error:0.00168239, Res:0.39733177
+Fit Diagnostics,Iteration:   8, Fitting: 0.00233556, Smoothing: 0.00172440, Movement: 0.00123846, Error:0.00144959, Res:0.34529714
+Fit Diagnostics,Iteration:   9, Fitting: 0.00223078, Smoothing: 0.00174305, Movement: 0.00109028, Error:0.00125128, Res:0.30398283
+Fit Diagnostics,Iteration:  10, Fitting: 0.00218657, Smoothing: 0.00176394, Movement: 0.00097288, Error:0.00110054, Res:0.27125005
+Fit Diagnostics,Iteration:  11, Fitting: 0.00214002, Smoothing: 0.00178082, Movement: 0.00089525, Error:0.00098614, Res:0.24960562
+Fit Diagnostics,Iteration:  12, Fitting: 0.00209102, Smoothing: 0.00179009, Movement: 0.00081242, Error:0.00089352, Res:0.22651276
+Fit Diagnostics,Iteration:  13, Fitting: 0.00207680, Smoothing: 0.00179628, Movement: 0.00077084, Error:0.00082617, Res:0.21492033
+Fit Diagnostics,Iteration:  14, Fitting: 0.00203869, Smoothing: 0.00180511, Movement: 0.00070208, Error:0.00076178, Res:0.19574673
+Fit Diagnostics,Iteration:  15, Fitting: 0.00201709, Smoothing: 0.00180532, Movement: 0.00064844, Error:0.00070712, Res:0.18079210
+Fit Diagnostics,Iteration:  16, Fitting: 0.00200748, Smoothing: 0.00181854, Movement: 0.00060297, Error:0.00065116, Res:0.16811565
+Fit Diagnostics,Iteration:  17, Fitting: 0.00197989, Smoothing: 0.00181837, Movement: 0.00056595, Error:0.00060579, Res:0.15779321
+Fit Diagnostics,Iteration:  18, Fitting: 0.00198042, Smoothing: 0.00182676, Movement: 0.00055114, Error:0.00057335, Res:0.15366400
+Fit Diagnostics,Iteration:  19, Fitting: 0.00196069, Smoothing: 0.00182872, Movement: 0.00051248, Error:0.00054319, Res:0.14288598
+Fit Diagnostics,Iteration:  20, Fitting: 0.00196342, Smoothing: 0.00183627, Movement: 0.00049507, Error:0.00051956, Res:0.13803131
+Fit Diagnostics,Iteration:  21, Fitting: 0.00194485, Smoothing: 0.00183587, Movement: 0.00046664, Error:0.00049140, Res:0.13010441
+Fit Diagnostics,Iteration:  22, Fitting: 0.00192802, Smoothing: 0.00183408, Movement: 0.00044091, Error:0.00046754, Res:0.12293059
+Fit Diagnostics,Iteration:  23, Fitting: 0.00193001, Smoothing: 0.00183635, Movement: 0.00041777, Error:0.00044177, Res:0.11647805
+Fit Diagnostics,Iteration:  24, Fitting: 0.00192535, Smoothing: 0.00184341, Movement: 0.00039489, Error:0.00041786, Res:0.11010079
+Fit Diagnostics,Iteration:  25, Fitting: 0.00190833, Smoothing: 0.00183777, Movement: 0.00038467, Error:0.00039911, Res:0.10725050
+Fit Diagnostics,Iteration:  26, Fitting: 0.00191821, Smoothing: 0.00184318, Movement: 0.00036881, Error:0.00038279, Res:0.10282771
+Fit Diagnostics,Iteration:  27, Fitting: 0.00190739, Smoothing: 0.00183916, Movement: 0.00035641, Error:0.00036996, Res:0.09937100
+Fit Diagnostics,Iteration:  28, Fitting: 0.00191919, Smoothing: 0.00184596, Movement: 0.00035235, Error:0.00035919, Res:0.09824042
+Fit Diagnostics,Iteration:  29, Fitting: 0.00190959, Smoothing: 0.00184744, Movement: 0.00034709, Error:0.00035195, Res:0.09677220
+Fit Diagnostics,Iteration:  30, Fitting: 0.00191335, Smoothing: 0.00185131, Movement: 0.00033128, Error:0.00034357, Res:0.09236474
+Fit Diagnostics,Iteration:  31, Fitting: 0.00190717, Smoothing: 0.00184941, Movement: 0.00032720, Error:0.00033519, Res:0.09122607
+Fit Diagnostics,Iteration:  32, Fitting: 0.00192295, Smoothing: 0.00185779, Movement: 0.00032568, Error:0.00032805, Res:0.09080395
+Fit Diagnostics,Iteration:  33, Fitting: 0.00188682, Smoothing: 0.00185044, Movement: 0.00031002, Error:0.00032097, Res:0.08643804
+Fit Diagnostics,Iteration:  34, Fitting: 0.00190991, Smoothing: 0.00185736, Movement: 0.00029915, Error:0.00031162, Res:0.08340764
+Fit Diagnostics,Iteration:  35, Fitting: 0.00190895, Smoothing: 0.00186055, Movement: 0.00028998, Error:0.00029972, Res:0.08084982
+Fit Diagnostics,Iteration:  36, Fitting: 0.00189030, Smoothing: 0.00186187, Movement: 0.00027958, Error:0.00028957, Res:0.07794962
+Fit Diagnostics,Iteration:  37, Fitting: 0.00188827, Smoothing: 0.00185771, Movement: 0.00027362, Error:0.00028106, Res:0.07628762
+Fit Diagnostics,Iteration:  38, Fitting: 0.00189735, Smoothing: 0.00186101, Movement: 0.00026312, Error:0.00027210, Res:0.07336010
+Fit Diagnostics,Iteration:  39, Fitting: 0.00187946, Smoothing: 0.00185578, Movement: 0.00025905, Error:0.00026526, Res:0.07222561
+Fit Diagnostics,Iteration:  40, Fitting: 0.00189245, Smoothing: 0.00186054, Movement: 0.00026684, Error:0.00026300, Res:0.07439700
+Fit Diagnostics,Iteration:  41, Fitting: 0.00188979, Smoothing: 0.00185967, Movement: 0.00025787, Error:0.00026125, Res:0.07189801
+Fit Diagnostics,Iteration:  42, Fitting: 0.00188567, Smoothing: 0.00186045, Movement: 0.00026562, Error:0.00026344, Res:0.07405852
+Fit Diagnostics,Iteration:  43, Fitting: 0.00189346, Smoothing: 0.00185989, Movement: 0.00025642, Error:0.00025997, Res:0.07149150
+Fit Diagnostics,Iteration:  44, Fitting: 0.00189851, Smoothing: 0.00186392, Movement: 0.00025214, Error:0.00025806, Res:0.07029819
+Fit Diagnostics,Iteration:  45, Fitting: 0.00187646, Smoothing: 0.00185708, Movement: 0.00025640, Error:0.00025498, Res:0.07148760
+Fit Diagnostics,Iteration:  46, Fitting: 0.00189867, Smoothing: 0.00186252, Movement: 0.00024939, Error:0.00025264, Res:0.06953174
+Fit Diagnostics,Iteration:  47, Fitting: 0.00189172, Smoothing: 0.00186212, Movement: 0.00025313, Error:0.00025297, Res:0.07057589
+Fit Diagnostics,Iteration:  48, Fitting: 0.00188087, Smoothing: 0.00186149, Movement: 0.00024529, Error:0.00024927, Res:0.06839000
+Fit Diagnostics,Iteration:  49, Fitting: 0.00189597, Smoothing: 0.00186207, Movement: 0.00024554, Error:0.00024799, Res:0.06846026
+Fit Diagnostics,Iteration:  50, Fitting: 0.00187894, Smoothing: 0.00186082, Movement: 0.00023890, Error:0.00024324, Res:0.06660672
+Fit Diagnostics,Iteration:  51, Fitting: 0.00189006, Smoothing: 0.00186042, Movement: 0.00023544, Error:0.00023996, Res:0.06564315
+Fit Diagnostics,Iteration:  52, Fitting: 0.00188324, Smoothing: 0.00186048, Movement: 0.00023630, Error:0.00023688, Res:0.06588209
+Fit Diagnostics,Iteration:  53, Fitting: 0.00188457, Smoothing: 0.00186053, Movement: 0.00022550, Error:0.00023241, Res:0.06287315
+Fit Diagnostics,Iteration:  54, Fitting: 0.00188280, Smoothing: 0.00186151, Movement: 0.00023081, Error:0.00023087, Res:0.06435309
+Fit Diagnostics,Iteration:  55, Fitting: 0.00189890, Smoothing: 0.00186535, Movement: 0.00022756, Error:0.00022796, Res:0.06344639
+Fit Diagnostics,Iteration:  56, Fitting: 0.00188426, Smoothing: 0.00186463, Movement: 0.00022708, Error:0.00022849, Res:0.06331368
+Fit Diagnostics,Iteration:  57, Fitting: 0.00188354, Smoothing: 0.00186424, Movement: 0.00022953, Error:0.00022806, Res:0.06399649
+Fit Diagnostics,Iteration:  58, Fitting: 0.00189444, Smoothing: 0.00186682, Movement: 0.00022181, Error:0.00022614, Res:0.06184322
+Fit Diagnostics,Iteration:  59, Fitting: 0.00187730, Smoothing: 0.00186318, Movement: 0.00022301, Error:0.00022478, Res:0.06217696
+Fit Diagnostics,Iteration:  60, Fitting: 0.00188875, Smoothing: 0.00186447, Movement: 0.00022401, Error:0.00022294, Res:0.06245745
+Fit Diagnostics,Iteration:  61, Fitting: 0.00187983, Smoothing: 0.00186335, Movement: 0.00021524, Error:0.00022075, Res:0.06001032
+Fit Diagnostics,Iteration:  62, Fitting: 0.00189142, Smoothing: 0.00186624, Movement: 0.00021517, Error:0.00021814, Res:0.05999164
+Fit Diagnostics,Iteration:  63, Fitting: 0.00187445, Smoothing: 0.00186296, Movement: 0.00021970, Error:0.00021670, Res:0.06125410
+Fit Diagnostics,Iteration:  64, Fitting: 0.00189667, Smoothing: 0.00186499, Movement: 0.00022412, Error:0.00021966, Res:0.06248644
+Fit Diagnostics,Iteration:  65, Fitting: 0.00187918, Smoothing: 0.00186418, Movement: 0.00021284, Error:0.00021888, Res:0.05934089
+Fit Diagnostics,Iteration:  66, Fitting: 0.00187865, Smoothing: 0.00186230, Movement: 0.00021372, Error:0.00021689, Res:0.05958708
+Fit Diagnostics,Iteration:  67, Fitting: 0.00188843, Smoothing: 0.00186494, Movement: 0.00021392, Error:0.00021349, Res:0.05964228
+Fit Diagnostics,Iteration:  68, Fitting: 0.00189436, Smoothing: 0.00186734, Movement: 0.00021569, Error:0.00021444, Res:0.06013606
+Fit Diagnostics,Iteration:  69, Fitting: 0.00188443, Smoothing: 0.00186529, Movement: 0.00020767, Error:0.00021242, Res:0.05789971
+Fit Diagnostics,Iteration:  70, Fitting: 0.00187888, Smoothing: 0.00186583, Movement: 0.00021094, Error:0.00021143, Res:0.05881170
+Fit Diagnostics,Iteration:  71, Fitting: 0.00189040, Smoothing: 0.00186723, Movement: 0.00021221, Error:0.00021027, Res:0.05916747
+Fit Diagnostics,Iteration:  72, Fitting: 0.00188127, Smoothing: 0.00186641, Movement: 0.00020421, Error:0.00020912, Res:0.05693530
+Fit Diagnostics,Iteration:  73, Fitting: 0.00189462, Smoothing: 0.00187145, Movement: 0.00020654, Error:0.00020765, Res:0.05758549
+Fit Diagnostics,Iteration:  74, Fitting: 0.00188720, Smoothing: 0.00186812, Movement: 0.00020981, Error:0.00020685, Res:0.05849804
+Fit Diagnostics,Iteration:  75, Fitting: 0.00189289, Smoothing: 0.00187029, Movement: 0.00020759, Error:0.00020798, Res:0.05787824
+Fit Diagnostics,Iteration:  76, Fitting: 0.00187788, Smoothing: 0.00186757, Movement: 0.00019903, Error:0.00020548, Res:0.05549134
+Fit Diagnostics,Iteration:  77, Fitting: 0.00188996, Smoothing: 0.00186865, Movement: 0.00019567, Error:0.00020076, Res:0.05455564
+Fit Diagnostics,Iteration:  78, Fitting: 0.00188211, Smoothing: 0.00186749, Movement: 0.00020152, Error:0.00019874, Res:0.05618697
+Fit Diagnostics,Iteration:  79, Fitting: 0.00188483, Smoothing: 0.00186729, Movement: 0.00020519, Error:0.00020079, Res:0.05720826
+Fit Diagnostics,Iteration:  80, Fitting: 0.00187666, Smoothing: 0.00186666, Movement: 0.00019685, Error:0.00020119, Res:0.05488464
+Fit Diagnostics,Iteration:  81, Fitting: 0.00188666, Smoothing: 0.00186631, Movement: 0.00019550, Error:0.00019918, Res:0.05450852
+Fit Diagnostics,Iteration:  82, Fitting: 0.00189224, Smoothing: 0.00187050, Movement: 0.00019888, Error:0.00019708, Res:0.05544979
+Fit Diagnostics,Iteration:  83, Fitting: 0.00187975, Smoothing: 0.00186874, Movement: 0.00020008, Error:0.00019815, Res:0.05578409
+Fit Diagnostics,Iteration:  84, Fitting: 0.00188207, Smoothing: 0.00186538, Movement: 0.00019859, Error:0.00019918, Res:0.05537033
+Fit Diagnostics,Iteration:  85, Fitting: 0.00188524, Smoothing: 0.00186727, Movement: 0.00019457, Error:0.00019775, Res:0.05424895
+Fit Diagnostics,Iteration:  86, Fitting: 0.00188317, Smoothing: 0.00186871, Movement: 0.00019862, Error:0.00019726, Res:0.05537647
+Fit Diagnostics,Iteration:  87, Fitting: 0.00187796, Smoothing: 0.00186354, Movement: 0.00020120, Error:0.00019813, Res:0.05609775
+Fit Diagnostics,Iteration:  88, Fitting: 0.00188478, Smoothing: 0.00186691, Movement: 0.00019318, Error:0.00019767, Res:0.05386168
+Fit Diagnostics,Iteration:  89, Fitting: 0.00188784, Smoothing: 0.00186975, Movement: 0.00019738, Error:0.00019725, Res:0.05503102
+Fit Diagnostics,Iteration:  90, Fitting: 0.00188319, Smoothing: 0.00186571, Movement: 0.00019894, Error:0.00019650, Res:0.05546792
+Fit Diagnostics,Iteration:  91, Fitting: 0.00188594, Smoothing: 0.00186868, Movement: 0.00019824, Error:0.00019819, Res:0.05527135
+Fit Diagnostics,Iteration:  92, Fitting: 0.00188194, Smoothing: 0.00186896, Movement: 0.00019428, Error:0.00019715, Res:0.05416810
+Fit Diagnostics,Iteration:  93, Fitting: 0.00187819, Smoothing: 0.00186477, Movement: 0.00019513, Error:0.00019588, Res:0.05440481
+Fit Diagnostics,Iteration:  94, Fitting: 0.00187873, Smoothing: 0.00186337, Movement: 0.00019606, Error:0.00019516, Res:0.05466354
+Fit Diagnostics,Iteration:  95, Fitting: 0.00188964, Smoothing: 0.00186800, Movement: 0.00019475, Error:0.00019531, Res:0.05429830
+Fit Diagnostics,Iteration:  96, Fitting: 0.00188353, Smoothing: 0.00186696, Movement: 0.00019318, Error:0.00019466, Res:0.05386224
+Fit Diagnostics,Iteration:  97, Fitting: 0.00189898, Smoothing: 0.00187210, Movement: 0.00019315, Error:0.00019369, Res:0.05385220
+Fit Diagnostics,Iteration:  98, Fitting: 0.00188558, Smoothing: 0.00186833, Movement: 0.00019680, Error:0.00019438, Res:0.05486931
+Fit Diagnostics,Iteration:  99, Fitting: 0.00188366, Smoothing: 0.00186448, Movement: 0.00019532, Error:0.00019509, Res:0.05445806
+Fit Diagnostics,Iteration: 100, Fitting: 0.00188297, Smoothing: 0.00186866, Movement: 0.00019372, Error:0.00019528, Res:0.05401029
+Fit Diagnostics,Iteration: 101, Fitting: 0.00189561, Smoothing: 0.00186907, Movement: 0.00019314, Error:0.00019406, Res:0.05384830
+Fit Diagnostics,Iteration: 102, Fitting: 0.00188719, Smoothing: 0.00186942, Movement: 0.00019194, Error:0.00019293, Res:0.05351595
+Fit Diagnostics,Iteration: 103, Fitting: 0.00189500, Smoothing: 0.00187056, Movement: 0.00019306, Error:0.00019271, Res:0.05382739
+Fit Diagnostics,Iteration: 104, Fitting: 0.00188502, Smoothing: 0.00186969, Movement: 0.00018407, Error:0.00018969, Res:0.05132087
+Fit Diagnostics,Iteration: 105, Fitting: 0.00189000, Smoothing: 0.00186980, Movement: 0.00019605, Error:0.00019106, Res:0.05465992
+Fit Diagnostics,Iteration: 106, Fitting: 0.00188714, Smoothing: 0.00187127, Movement: 0.00018853, Error:0.00018955, Res:0.05256493
+Fit Diagnostics,Iteration: 107, Fitting: 0.00189809, Smoothing: 0.00187421, Movement: 0.00018976, Error:0.00019145, Res:0.05290842
+Fit Diagnostics,Iteration: 108, Fitting: 0.00187900, Smoothing: 0.00186923, Movement: 0.00018913, Error:0.00018914, Res:0.05273277
+Fit Diagnostics,Iteration: 109, Fitting: 0.00188984, Smoothing: 0.00186981, Movement: 0.00019446, Error:0.00019112, Res:0.05421800
+Fit Diagnostics,Iteration: 110, Fitting: 0.00189110, Smoothing: 0.00187179, Movement: 0.00019265, Error:0.00019208, Res:0.05371196
+Fit Diagnostics,Iteration: 111, Fitting: 0.00188705, Smoothing: 0.00187081, Movement: 0.00019350, Error:0.00019354, Res:0.05395062
+Fit Diagnostics,Iteration: 112, Fitting: 0.00188691, Smoothing: 0.00186921, Movement: 0.00019924, Error:0.00019513, Res:0.05554989
+Fit Diagnostics,Iteration: 113, Fitting: 0.00189003, Smoothing: 0.00187016, Movement: 0.00018544, Error:0.00019273, Res:0.05170312
+Fit Diagnostics,Iteration: 114, Fitting: 0.00187103, Smoothing: 0.00186390, Movement: 0.00018715, Error:0.00019061, Res:0.05217989
+Fit Diagnostics,Iteration: 115, Fitting: 0.00189815, Smoothing: 0.00186938, Movement: 0.00019041, Error:0.00018767, Res:0.05308965
+Fit Diagnostics,Iteration: 116, Fitting: 0.00188146, Smoothing: 0.00186662, Movement: 0.00019064, Error:0.00018940, Res:0.05315322
+Fit Diagnostics,Iteration: 117, Fitting: 0.00188579, Smoothing: 0.00186820, Movement: 0.00019010, Error:0.00019039, Res:0.05300266
+Fit Diagnostics,Iteration: 118, Fitting: 0.00188375, Smoothing: 0.00186603, Movement: 0.00018960, Error:0.00019012, Res:0.05286409
+Fit Diagnostics,Iteration: 119, Fitting: 0.00187763, Smoothing: 0.00186398, Movement: 0.00018432, Error:0.00018801, Res:0.05139029
+Fit Diagnostics,Iteration: 120, Fitting: 0.00189032, Smoothing: 0.00186697, Movement: 0.00019043, Error:0.00018812, Res:0.05309356
+Fit Diagnostics,Iteration: 121, Fitting: 0.00189863, Smoothing: 0.00187149, Movement: 0.00019028, Error:0.00018834, Res:0.05305285
+Fit Diagnostics,Iteration: 122, Fitting: 0.00188279, Smoothing: 0.00186948, Movement: 0.00018846, Error:0.00018972, Res:0.05254597
+Fit Diagnostics,Iteration: 123, Fitting: 0.00188185, Smoothing: 0.00186833, Movement: 0.00019010, Error:0.00018962, Res:0.05300322
+Fit Diagnostics,Iteration: 124, Fitting: 0.00189063, Smoothing: 0.00186794, Movement: 0.00018286, Error:0.00018714, Res:0.05098267
+Fit Diagnostics,Iteration: 125, Fitting: 0.00188498, Smoothing: 0.00187027, Movement: 0.00018658, Error:0.00018651, Res:0.05202152
+Fit Diagnostics,Iteration: 126, Fitting: 0.00188395, Smoothing: 0.00186763, Movement: 0.00018978, Error:0.00018641, Res:0.05291177
+Fit Diagnostics,Iteration: 127, Fitting: 0.00188567, Smoothing: 0.00186681, Movement: 0.00018985, Error:0.00018874, Res:0.05293184
+Fit Diagnostics,Iteration: 128, Fitting: 0.00188550, Smoothing: 0.00186733, Movement: 0.00018855, Error:0.00018939, Res:0.05257078
+Fit Diagnostics,Iteration: 129, Fitting: 0.00188301, Smoothing: 0.00187095, Movement: 0.00018302, Error:0.00018714, Res:0.05102700
+Fit Diagnostics,Iteration: 130, Fitting: 0.00189762, Smoothing: 0.00187315, Movement: 0.00018102, Error:0.00018420, Res:0.05046994
+Fit Diagnostics,Iteration: 131, Fitting: 0.00187990, Smoothing: 0.00186931, Movement: 0.00018841, Error:0.00018415, Res:0.05253091
+Fit Diagnostics,Iteration: 132, Fitting: 0.00188810, Smoothing: 0.00186706, Movement: 0.00019173, Error:0.00018705, Res:0.05345517
+Fit Diagnostics,Iteration: 133, Fitting: 0.00187983, Smoothing: 0.00186579, Movement: 0.00018336, Error:0.00018783, Res:0.05112152
+Fit Diagnostics,Iteration: 134, Fitting: 0.00189298, Smoothing: 0.00186999, Movement: 0.00018890, Error:0.00018799, Res:0.05266837
+Fit Diagnostics,Iteration: 135, Fitting: 0.00187624, Smoothing: 0.00186966, Movement: 0.00018465, Error:0.00018564, Res:0.05148286
+Fit Diagnostics,Iteration: 136, Fitting: 0.00188887, Smoothing: 0.00186812, Movement: 0.00018266, Error:0.00018540, Res:0.05092663
+Fit Diagnostics,Iteration: 137, Fitting: 0.00188561, Smoothing: 0.00186768, Movement: 0.00018348, Error:0.00018359, Res:0.05115526
+Fit Diagnostics,Iteration: 138, Fitting: 0.00189400, Smoothing: 0.00187073, Movement: 0.00018156, Error:0.00018256, Res:0.05062077
+Fit Diagnostics,Iteration: 139, Fitting: 0.00188328, Smoothing: 0.00187199, Movement: 0.00018819, Error:0.00018441, Res:0.05247069
+Fit Diagnostics,Iteration: 140, Fitting: 0.00188773, Smoothing: 0.00186913, Movement: 0.00019063, Error:0.00018679, Res:0.05314876
+Fit Diagnostics,Iteration: 141, Fitting: 0.00188691, Smoothing: 0.00187171, Movement: 0.00018615, Error:0.00018832, Res:0.05190024
+Fit Diagnostics,Iteration: 142, Fitting: 0.00188745, Smoothing: 0.00187179, Movement: 0.00018247, Error:0.00018642, Res:0.05087561
+Fit Diagnostics,Iteration: 143, Fitting: 0.00188932, Smoothing: 0.00187089, Movement: 0.00018756, Error:0.00018539, Res:0.05229281
+Fit Diagnostics,Iteration: 144, Fitting: 0.00188338, Smoothing: 0.00186820, Movement: 0.00018348, Error:0.00018450, Res:0.05115777
+Fit Diagnostics,Iteration: 145, Fitting: 0.00188474, Smoothing: 0.00186790, Movement: 0.00018585, Error:0.00018563, Res:0.05181799
+Fit Diagnostics,Iteration: 146, Fitting: 0.00189703, Smoothing: 0.00187239, Movement: 0.00018624, Error:0.00018519, Res:0.05192478
+Fit Diagnostics,Iteration: 147, Fitting: 0.00188617, Smoothing: 0.00187255, Movement: 0.00018730, Error:0.00018646, Res:0.05222255
+Fit Diagnostics,Iteration: 148, Fitting: 0.00188501, Smoothing: 0.00187097, Movement: 0.00017805, Error:0.00018386, Res:0.04964187
+Fit Diagnostics,Iteration: 149, Fitting: 0.00188867, Smoothing: 0.00187001, Movement: 0.00018574, Error:0.00018370, Res:0.05178704
+Fit Diagnostics,Iteration: 150, Fitting: 0.00189025, Smoothing: 0.00187104, Movement: 0.00018379, Error:0.00018253, Res:0.05124420
+Fit Diagnostics,iteration: 150, Field Dif:0 
+
+-+-------------------------[3]-------------------------
+ | control mesh size:              20480
+ | target mesh size:               81920
+ | search radius:                  0.15
+ | depth potential alpha:          0.05
+ | penalty ratio:                  0.05
+ | source fwhm:                    12.4581771719208 mm
+ | target fwhm:                    12.4581771719208 mm
+ | max neighbourhood radius:       2.8
+ | convergence params:             2:0.0001
+-+-----------------------------------------------------
+
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 2562
+Number of vertices in control mesh = 10242
+Number of target vertices in input smap file = 10242
+Number of vertices in target mesh = 40962
+  control of smap will be refined by 1 level
+  target of smap will be refined by 1 level
+Refining map.
+Tetrahedron output.
+Tetrahedron output.
+Iteration 1  Res 1
+Iteration 11  Res 0.43017
+Iteration 21  Res 0.121702
+Iteration 31  Res 0.0375949
+Iteration 41  Res 0.0118417
+Iteration 51  Res 0.00385157
+Iteration 61  Res 0.00127756
+Iteration 71  Res 0.000428595
+Iteration 81  Res 0.000146461
+Iteration 91  Res 5.08037e-05
+Iteration 101  Res 1.79149e-05
+Iteration 111  Res 6.35624e-06
+Iteration 121  Res 2.29709e-06
+Iteration 131  Res 8.31491e-07
+Iteration 141  Res 3.011e-07
+Iteration 151  Res 1.10352e-07
+Iteration 161  Res 4.04769e-08
+Iteration 171  Res 1.50172e-08
+Iteration 181  Res 5.56592e-09
+Iteration 191  Res 2.06506e-09
+Iteration 201  Res 7.71866e-10
+Iteration 211  Res 2.8802e-10
+Iteration 221  Res 1.08076e-10
+Last iteration 222  Res 9.78197e-11
+Iteration 1  Res 1
+Iteration 11  Res 0.393758
+Iteration 21  Res 0.124776
+Iteration 31  Res 0.041093
+Iteration 41  Res 0.0138584
+Iteration 51  Res 0.00474501
+Iteration 61  Res 0.00166128
+Iteration 71  Res 0.0005804
+Iteration 81  Res 0.00020196
+Iteration 91  Res 7.15245e-05
+Iteration 101  Res 2.57498e-05
+Iteration 111  Res 9.45848e-06
+Iteration 121  Res 3.46913e-06
+Iteration 131  Res 1.29375e-06
+Iteration 141  Res 4.74885e-07
+Iteration 151  Res 1.75191e-07
+Iteration 161  Res 6.40329e-08
+Iteration 171  Res 2.31483e-08
+Iteration 181  Res 8.76925e-09
+Iteration 191  Res 3.55011e-09
+Iteration 201  Res 1.49326e-09
+Iteration 211  Res 6.16841e-10
+Iteration 221  Res 2.51156e-10
+Iteration 231  Res 9.94067e-11
+Last iteration 231  Res 9.94067e-11
+Tetrahedron output.
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 10242
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  control of smap will be refined by 1 level
+  No refinement in target size of smap.
+Refining map.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Fit Diagnostics,iteration: 0, Field Dif:7545.093364688 
+Fit Diagnostics,Iteration:   1, Fitting: 0.00131590, Smoothing: 0.00054312, Movement: 0.00138941, Error:0.66712980, Res:1.00000000
+Fit Diagnostics,Iteration:   2, Fitting: 0.00127652, Smoothing: 0.00046662, Movement: 0.00123169, Error:0.33420703, Res:0.88648419
+Fit Diagnostics,Iteration:   3, Fitting: 0.00122872, Smoothing: 0.00048369, Movement: 0.00112888, Error:0.00124999, Res:0.81248875
+Fit Diagnostics,Iteration:   4, Fitting: 0.00118359, Smoothing: 0.00050881, Movement: 0.00104501, Error:0.00113519, Res:0.75212500
+Fit Diagnostics,Iteration:   5, Fitting: 0.00113993, Smoothing: 0.00053077, Movement: 0.00096949, Error:0.00104779, Res:0.69777100
+Fit Diagnostics,Iteration:   6, Fitting: 0.00109938, Smoothing: 0.00054858, Movement: 0.00090214, Error:0.00097221, Res:0.64929862
+Fit Diagnostics,Iteration:   7, Fitting: 0.00106128, Smoothing: 0.00056386, Movement: 0.00084056, Error:0.00090406, Res:0.60497549
+Fit Diagnostics,Iteration:   8, Fitting: 0.00102565, Smoothing: 0.00057625, Movement: 0.00078326, Error:0.00084199, Res:0.56373425
+Fit Diagnostics,Iteration:   9, Fitting: 0.00099716, Smoothing: 0.00058708, Movement: 0.00073569, Error:0.00078650, Res:0.52950029
+Fit Diagnostics,Iteration:  10, Fitting: 0.00096995, Smoothing: 0.00059626, Movement: 0.00069131, Error:0.00073675, Res:0.49755436
+Fit Diagnostics,Iteration:  11, Fitting: 0.00094645, Smoothing: 0.00060449, Movement: 0.00065108, Error:0.00069269, Res:0.46859890
+Fit Diagnostics,Iteration:  12, Fitting: 0.00092392, Smoothing: 0.00061147, Movement: 0.00061376, Error:0.00065205, Res:0.44174002
+Fit Diagnostics,Iteration:  13, Fitting: 0.00090202, Smoothing: 0.00061734, Movement: 0.00057936, Error:0.00061473, Res:0.41698347
+Fit Diagnostics,Iteration:  14, Fitting: 0.00088328, Smoothing: 0.00062299, Movement: 0.00054816, Error:0.00058042, Res:0.39452357
+Fit Diagnostics,Iteration:  15, Fitting: 0.00086494, Smoothing: 0.00062833, Movement: 0.00051735, Error:0.00054829, Res:0.37235373
+Fit Diagnostics,Iteration:  16, Fitting: 0.00084920, Smoothing: 0.00063269, Movement: 0.00049089, Error:0.00051880, Res:0.35330968
+Fit Diagnostics,Iteration:  17, Fitting: 0.00083490, Smoothing: 0.00063638, Movement: 0.00046659, Error:0.00049161, Res:0.33581592
+Fit Diagnostics,Iteration:  18, Fitting: 0.00082124, Smoothing: 0.00063937, Movement: 0.00044347, Error:0.00046698, Res:0.31918152
+Fit Diagnostics,Iteration:  19, Fitting: 0.00080868, Smoothing: 0.00064188, Movement: 0.00042146, Error:0.00044384, Res:0.30333739
+Fit Diagnostics,Iteration:  20, Fitting: 0.00079745, Smoothing: 0.00064379, Movement: 0.00040222, Error:0.00042238, Res:0.28948906
+Fit Diagnostics,Iteration:  21, Fitting: 0.00078858, Smoothing: 0.00064600, Movement: 0.00038411, Error:0.00040260, Res:0.27645907
+Fit Diagnostics,Iteration:  22, Fitting: 0.00077885, Smoothing: 0.00064773, Movement: 0.00036615, Error:0.00038416, Res:0.26352696
+Fit Diagnostics,Iteration:  23, Fitting: 0.00077188, Smoothing: 0.00064998, Movement: 0.00035129, Error:0.00036718, Res:0.25283106
+Fit Diagnostics,Iteration:  24, Fitting: 0.00076396, Smoothing: 0.00065148, Movement: 0.00033621, Error:0.00035121, Res:0.24197825
+Fit Diagnostics,Iteration:  25, Fitting: 0.00075631, Smoothing: 0.00065275, Movement: 0.00032096, Error:0.00033615, Res:0.23100309
+Fit Diagnostics,Iteration:  26, Fitting: 0.00075131, Smoothing: 0.00065442, Movement: 0.00030704, Error:0.00032140, Res:0.22098948
+Fit Diagnostics,Iteration:  27, Fitting: 0.00074514, Smoothing: 0.00065556, Movement: 0.00029558, Error:0.00030786, Res:0.21273922
+Fit Diagnostics,Iteration:  28, Fitting: 0.00074082, Smoothing: 0.00065666, Movement: 0.00028432, Error:0.00029565, Res:0.20463506
+Fit Diagnostics,Iteration:  29, Fitting: 0.00073483, Smoothing: 0.00065775, Movement: 0.00027331, Error:0.00028440, Res:0.19670796
+Fit Diagnostics,Iteration:  30, Fitting: 0.00073103, Smoothing: 0.00065881, Movement: 0.00026303, Error:0.00027355, Res:0.18931345
+Fit Diagnostics,Iteration:  31, Fitting: 0.00072660, Smoothing: 0.00065926, Movement: 0.00025411, Error:0.00026348, Res:0.18288914
+Fit Diagnostics,Iteration:  32, Fitting: 0.00072345, Smoothing: 0.00065994, Movement: 0.00024475, Error:0.00025396, Res:0.17615175
+Fit Diagnostics,Iteration:  33, Fitting: 0.00072017, Smoothing: 0.00066056, Movement: 0.00023689, Error:0.00024525, Res:0.17049539
+Fit Diagnostics,Iteration:  34, Fitting: 0.00071755, Smoothing: 0.00066145, Movement: 0.00022871, Error:0.00023678, Res:0.16461304
+Fit Diagnostics,Iteration:  35, Fitting: 0.00071544, Smoothing: 0.00066216, Movement: 0.00022247, Error:0.00022936, Res:0.16011544
+Fit Diagnostics,Iteration:  36, Fitting: 0.00071273, Smoothing: 0.00066293, Movement: 0.00021514, Error:0.00022211, Res:0.15484414
+Fit Diagnostics,Iteration:  37, Fitting: 0.00071083, Smoothing: 0.00066363, Movement: 0.00020862, Error:0.00021541, Res:0.15015006
+Fit Diagnostics,Iteration:  38, Fitting: 0.00070870, Smoothing: 0.00066436, Movement: 0.00020186, Error:0.00020854, Res:0.14528829
+Fit Diagnostics,Iteration:  39, Fitting: 0.00070684, Smoothing: 0.00066479, Movement: 0.00019693, Error:0.00020247, Res:0.14174002
+Fit Diagnostics,Iteration:  40, Fitting: 0.00070441, Smoothing: 0.00066501, Movement: 0.00019158, Error:0.00019679, Res:0.13788874
+Fit Diagnostics,Iteration:  41, Fitting: 0.00070282, Smoothing: 0.00066538, Movement: 0.00018558, Error:0.00019137, Res:0.13356533
+Fit Diagnostics,Iteration:  42, Fitting: 0.00070034, Smoothing: 0.00066565, Movement: 0.00018087, Error:0.00018601, Res:0.13017684
+Fit Diagnostics,Iteration:  43, Fitting: 0.00069831, Smoothing: 0.00066579, Movement: 0.00017507, Error:0.00018050, Res:0.12600240
+Fit Diagnostics,Iteration:  44, Fitting: 0.00069739, Smoothing: 0.00066593, Movement: 0.00017018, Error:0.00017537, Res:0.12248220
+Fit Diagnostics,Iteration:  45, Fitting: 0.00069468, Smoothing: 0.00066559, Movement: 0.00016665, Error:0.00017063, Res:0.11994228
+Fit Diagnostics,Iteration:  46, Fitting: 0.00069272, Smoothing: 0.00066543, Movement: 0.00016231, Error:0.00016638, Res:0.11682009
+Fit Diagnostics,Iteration:  47, Fitting: 0.00069230, Smoothing: 0.00066562, Movement: 0.00015827, Error:0.00016241, Res:0.11391166
+Fit Diagnostics,Iteration:  48, Fitting: 0.00069148, Smoothing: 0.00066560, Movement: 0.00015470, Error:0.00015843, Res:0.11134222
+Fit Diagnostics,Iteration:  49, Fitting: 0.00069117, Smoothing: 0.00066580, Movement: 0.00015037, Error:0.00015445, Res:0.10822651
+Fit Diagnostics,Iteration:  50, Fitting: 0.00068989, Smoothing: 0.00066611, Movement: 0.00014652, Error:0.00015053, Res:0.10545267
+Fit Diagnostics,Iteration:  51, Fitting: 0.00068862, Smoothing: 0.00066624, Movement: 0.00014293, Error:0.00014661, Res:0.10287388
+Fit Diagnostics,Iteration:  52, Fitting: 0.00068793, Smoothing: 0.00066606, Movement: 0.00014051, Error:0.00014332, Res:0.10113214
+Fit Diagnostics,Iteration:  53, Fitting: 0.00068745, Smoothing: 0.00066629, Movement: 0.00013694, Error:0.00014013, Res:0.09855838
+Fit Diagnostics,Iteration:  54, Fitting: 0.00068701, Smoothing: 0.00066667, Movement: 0.00013369, Error:0.00013705, Res:0.09622070
+Fit Diagnostics,Iteration:  55, Fitting: 0.00068693, Smoothing: 0.00066673, Movement: 0.00012963, Error:0.00013342, Res:0.09329787
+Fit Diagnostics,Iteration:  56, Fitting: 0.00068557, Smoothing: 0.00066697, Movement: 0.00012804, Error:0.00013045, Res:0.09215350
+Fit Diagnostics,Iteration:  57, Fitting: 0.00068501, Smoothing: 0.00066705, Movement: 0.00012459, Error:0.00012742, Res:0.08966972
+Fit Diagnostics,Iteration:  58, Fitting: 0.00068402, Smoothing: 0.00066699, Movement: 0.00012256, Error:0.00012506, Res:0.08821154
+Fit Diagnostics,Iteration:  59, Fitting: 0.00068380, Smoothing: 0.00066722, Movement: 0.00011986, Error:0.00012234, Res:0.08626539
+Fit Diagnostics,Iteration:  60, Fitting: 0.00068392, Smoothing: 0.00066749, Movement: 0.00011687, Error:0.00011976, Res:0.08411268
+Fit Diagnostics,Iteration:  61, Fitting: 0.00068333, Smoothing: 0.00066771, Movement: 0.00011479, Error:0.00011717, Res:0.08262068
+Fit Diagnostics,Iteration:  62, Fitting: 0.00068242, Smoothing: 0.00066762, Movement: 0.00011292, Error:0.00011486, Res:0.08127407
+Fit Diagnostics,Iteration:  63, Fitting: 0.00068328, Smoothing: 0.00066801, Movement: 0.00011091, Error:0.00011287, Res:0.07982237
+Fit Diagnostics,Iteration:  64, Fitting: 0.00068242, Smoothing: 0.00066805, Movement: 0.00010908, Error:0.00011097, Res:0.07851030
+Fit Diagnostics,Iteration:  65, Fitting: 0.00068292, Smoothing: 0.00066835, Movement: 0.00010740, Error:0.00010913, Res:0.07730188
+Fit Diagnostics,Iteration:  66, Fitting: 0.00068192, Smoothing: 0.00066873, Movement: 0.00010545, Error:0.00010731, Res:0.07589768
+Fit Diagnostics,Iteration:  67, Fitting: 0.00068236, Smoothing: 0.00066900, Movement: 0.00010366, Error:0.00010551, Res:0.07460793
+Fit Diagnostics,Iteration:  68, Fitting: 0.00068173, Smoothing: 0.00066915, Movement: 0.00010193, Error:0.00010368, Res:0.07335920
+Fit Diagnostics,Iteration:  69, Fitting: 0.00068076, Smoothing: 0.00066911, Movement: 0.00009958, Error:0.00010172, Res:0.07167071
+Tetrahedron output.
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 10242
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  control of smap will be refined by 1 level
+  No refinement in target size of smap.
+Refining map.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Fit Diagnostics,Iteration:  70, Fitting: 0.00068056, Smoothing: 0.00066933, Movement: 0.00009794, Error:0.00009981, Res:0.07048848
+Fit Diagnostics,iteration: 70, Field Dif:6422.8463836925 
+
+-+-------------------------[4]-------------------------
+ | control mesh size:              81920
+ | target mesh size:               81920
+ | search radius:                  0.15
+ | depth potential alpha:          0.025
+ | penalty ratio:                  0.1
+ | source fwhm:                    6.22908858596039 mm
+ | target fwhm:                    6.22908858596039 mm
+ | max neighbourhood radius:       2.8
+ | convergence params:             2:5e-05
+-+-----------------------------------------------------
+
+Tetrahedron output.
+Tetrahedron output.
+Checking control mesh.
+Checking target mesh.
+Loading existing map.
+Number of control vertices in input smap file = 10242
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  control of smap will be refined by 1 level
+  No refinement in target size of smap.
+Refining map.
+Tetrahedron output.
+Tetrahedron output.
+Iteration 1  Res 1
+Iteration 11  Res 0.500816
+Iteration 21  Res 0.143758
+Iteration 31  Res 0.0428458
+Iteration 41  Res 0.0132826
+Iteration 51  Res 0.00429052
+Iteration 61  Res 0.00139078
+Iteration 71  Res 0.000462926
+Iteration 81  Res 0.000154639
+Iteration 91  Res 5.32766e-05
+Iteration 101  Res 1.86218e-05
+Iteration 111  Res 6.51445e-06
+Iteration 121  Res 2.36161e-06
+Iteration 131  Res 8.48485e-07
+Iteration 141  Res 3.06562e-07
+Iteration 151  Res 1.12062e-07
+Iteration 161  Res 4.09333e-08
+Iteration 171  Res 1.52006e-08
+Iteration 181  Res 5.63539e-09
+Iteration 191  Res 2.09629e-09
+Iteration 201  Res 7.79915e-10
+Iteration 211  Res 2.90534e-10
+Iteration 221  Res 1.08696e-10
+Last iteration 222  Res 9.93597e-11
+Iteration 1  Res 1
+Iteration 11  Res 0.428971
+Iteration 21  Res 0.135051
+Iteration 31  Res 0.0451437
+Iteration 41  Res 0.0147845
+Iteration 51  Res 0.00507218
+Iteration 61  Res 0.00173214
+Iteration 71  Res 0.000597883
+Iteration 81  Res 0.000207759
+Iteration 91  Res 7.45813e-05
+Iteration 101  Res 2.65308e-05
+Iteration 111  Res 9.37676e-06
+Iteration 121  Res 3.36081e-06
+Iteration 131  Res 1.19504e-06
+Iteration 141  Res 4.38577e-07
+Iteration 151  Res 1.61116e-07
+Iteration 161  Res 6.08586e-08
+Iteration 171  Res 2.28877e-08
+Iteration 181  Res 8.51361e-09
+Iteration 191  Res 3.07312e-09
+Iteration 201  Res 1.09998e-09
+Iteration 211  Res 4.06287e-10
+Iteration 221  Res 1.6092e-10
+Last iteration 227  Res 9.76419e-11
+Tetrahedron output.
+Tetrahedron output.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Fit Diagnostics,iteration: 0, Field Dif:54665.0894694156 
+Fit Diagnostics,Iteration:   1, Fitting: 0.00035928, Smoothing: 0.00021649, Movement: 0.00035731, Error:0.66678577, Res:1.00000000
+Fit Diagnostics,Iteration:   2, Fitting: 0.00035268, Smoothing: 0.00018253, Movement: 0.00029398, Error:0.33355043, Res:0.82277935
+Fit Diagnostics,Iteration:   3, Fitting: 0.00034573, Smoothing: 0.00018756, Movement: 0.00026626, Error:0.00030585, Res:0.74519040
+Fit Diagnostics,Iteration:   4, Fitting: 0.00033923, Smoothing: 0.00019587, Movement: 0.00024683, Error:0.00026903, Res:0.69081963
+Fit Diagnostics,Iteration:   5, Fitting: 0.00033339, Smoothing: 0.00020329, Movement: 0.00023099, Error:0.00024803, Res:0.64646549
+Fit Diagnostics,Iteration:   6, Fitting: 0.00032841, Smoothing: 0.00020951, Movement: 0.00021759, Error:0.00023180, Res:0.60896542
+Fit Diagnostics,Iteration:   7, Fitting: 0.00032367, Smoothing: 0.00021459, Movement: 0.00020575, Error:0.00021811, Res:0.57584535
+Fit Diagnostics,Iteration:   8, Fitting: 0.00031957, Smoothing: 0.00021905, Movement: 0.00019537, Error:0.00020624, Res:0.54679183
+Fit Diagnostics,Iteration:   9, Fitting: 0.00031596, Smoothing: 0.00022295, Movement: 0.00018614, Error:0.00019575, Res:0.52094843
+Fit Diagnostics,Iteration:  10, Fitting: 0.00031240, Smoothing: 0.00022635, Movement: 0.00017767, Error:0.00018639, Res:0.49724046
+Fit Diagnostics,Iteration:  11, Fitting: 0.00030949, Smoothing: 0.00022941, Movement: 0.00017032, Error:0.00017804, Res:0.47666706
+Fit Diagnostics,Iteration:  12, Fitting: 0.00030665, Smoothing: 0.00023207, Movement: 0.00016345, Error:0.00017048, Res:0.45745663
+Fit Diagnostics,Iteration:  13, Fitting: 0.00030367, Smoothing: 0.00023427, Movement: 0.00015715, Error:0.00016364, Res:0.43982469
+Fit Diagnostics,Iteration:  14, Fitting: 0.00030127, Smoothing: 0.00023622, Movement: 0.00015120, Error:0.00015727, Res:0.42317789
+Fit Diagnostics,Iteration:  15, Fitting: 0.00029910, Smoothing: 0.00023798, Movement: 0.00014604, Error:0.00015147, Res:0.40873089
+Fit Diagnostics,Iteration:  16, Fitting: 0.00029712, Smoothing: 0.00023960, Movement: 0.00014105, Error:0.00014610, Res:0.39475688
+Fit Diagnostics,Iteration:  17, Fitting: 0.00029524, Smoothing: 0.00024097, Movement: 0.00013656, Error:0.00014122, Res:0.38220181
+Fit Diagnostics,Iteration:  18, Fitting: 0.00029342, Smoothing: 0.00024214, Movement: 0.00013238, Error:0.00013667, Res:0.37050315
+Fit Diagnostics,Iteration:  19, Fitting: 0.00029148, Smoothing: 0.00024323, Movement: 0.00012797, Error:0.00013230, Res:0.35814400
+Fit Diagnostics,Iteration:  20, Fitting: 0.00029014, Smoothing: 0.00024426, Movement: 0.00012458, Error:0.00012831, Res:0.34865913
+Fit Diagnostics,Iteration:  21, Fitting: 0.00028874, Smoothing: 0.00024514, Movement: 0.00012095, Error:0.00012450, Res:0.33850537
+Fit Diagnostics,Iteration:  22, Fitting: 0.00028730, Smoothing: 0.00024593, Movement: 0.00011751, Error:0.00012101, Res:0.32888616
+Fit Diagnostics,Iteration:  23, Fitting: 0.00028588, Smoothing: 0.00024662, Movement: 0.00011431, Error:0.00011759, Res:0.31992746
+Fit Diagnostics,Iteration:  24, Fitting: 0.00028522, Smoothing: 0.00024734, Movement: 0.00011188, Error:0.00011457, Res:0.31312656
+Fit Diagnostics,Iteration:  25, Fitting: 0.00028407, Smoothing: 0.00024796, Movement: 0.00010898, Error:0.00011173, Res:0.30501307
+Fit Diagnostics,Iteration:  26, Fitting: 0.00028308, Smoothing: 0.00024857, Movement: 0.00010640, Error:0.00010909, Res:0.29778677
+Fit Diagnostics,Iteration:  27, Fitting: 0.00028224, Smoothing: 0.00024909, Movement: 0.00010414, Error:0.00010651, Res:0.29146166
+Fit Diagnostics,Iteration:  28, Fitting: 0.00028101, Smoothing: 0.00024956, Movement: 0.00010163, Error:0.00010406, Res:0.28443127
+Fit Diagnostics,Iteration:  29, Fitting: 0.00028034, Smoothing: 0.00025003, Movement: 0.00009933, Error:0.00010170, Res:0.27799813
+Fit Diagnostics,Iteration:  30, Fitting: 0.00027929, Smoothing: 0.00025046, Movement: 0.00009738, Error:0.00009945, Res:0.27253419
+Fit Diagnostics,Iteration:  31, Fitting: 0.00027850, Smoothing: 0.00025085, Movement: 0.00009529, Error:0.00009733, Res:0.26670389
+Fit Diagnostics,Iteration:  32, Fitting: 0.00027780, Smoothing: 0.00025117, Movement: 0.00009345, Error:0.00009537, Res:0.26154305
+Fit Diagnostics,Iteration:  33, Fitting: 0.00027704, Smoothing: 0.00025142, Movement: 0.00009148, Error:0.00009341, Res:0.25602453
+Fit Diagnostics,Iteration:  34, Fitting: 0.00027646, Smoothing: 0.00025169, Movement: 0.00008986, Error:0.00009160, Res:0.25147940
+Fit Diagnostics,Iteration:  35, Fitting: 0.00027574, Smoothing: 0.00025194, Movement: 0.00008809, Error:0.00008981, Res:0.24655114
+Fit Diagnostics,Iteration:  36, Fitting: 0.00027499, Smoothing: 0.00025214, Movement: 0.00008645, Error:0.00008813, Res:0.24193772
+Fit Diagnostics,Iteration:  37, Fitting: 0.00027442, Smoothing: 0.00025235, Movement: 0.00008497, Error:0.00008650, Res:0.23780597
+Fit Diagnostics,Iteration:  38, Fitting: 0.00027401, Smoothing: 0.00025257, Movement: 0.00008352, Error:0.00008498, Res:0.23375594
+Fit Diagnostics,Iteration:  39, Fitting: 0.00027344, Smoothing: 0.00025276, Movement: 0.00008230, Error:0.00008360, Res:0.23033954
+Fit Diagnostics,Iteration:  40, Fitting: 0.00027301, Smoothing: 0.00025291, Movement: 0.00008105, Error:0.00008229, Res:0.22683610
+Fit Diagnostics,Iteration:  41, Fitting: 0.00027273, Smoothing: 0.00025312, Movement: 0.00007978, Error:0.00008104, Res:0.22328760
+Fit Diagnostics,Iteration:  42, Fitting: 0.00027219, Smoothing: 0.00025325, Movement: 0.00007846, Error:0.00007976, Res:0.21958237
+Fit Diagnostics,Iteration:  43, Fitting: 0.00027176, Smoothing: 0.00025335, Movement: 0.00007744, Error:0.00007856, Res:0.21674643
+Fit Diagnostics,Iteration:  44, Fitting: 0.00027131, Smoothing: 0.00025346, Movement: 0.00007635, Error:0.00007742, Res:0.21367931
+Fit Diagnostics,Iteration:  45, Fitting: 0.00027068, Smoothing: 0.00025353, Movement: 0.00007504, Error:0.00007628, Res:0.21002334
+Fit Diagnostics,Iteration:  46, Fitting: 0.00027068, Smoothing: 0.00025366, Movement: 0.00007408, Error:0.00007516, Res:0.20731978
+Fit Diagnostics,Iteration:  47, Fitting: 0.00027019, Smoothing: 0.00025381, Movement: 0.00007311, Error:0.00007408, Res:0.20460642
+Fit Diagnostics,Iteration:  48, Fitting: 0.00026981, Smoothing: 0.00025385, Movement: 0.00007216, Error:0.00007312, Res:0.20196666
+Fit Diagnostics,Iteration:  49, Fitting: 0.00026976, Smoothing: 0.00025395, Movement: 0.00007131, Error:0.00007219, Res:0.19958243
+Fit Diagnostics,Iteration:  50, Fitting: 0.00026930, Smoothing: 0.00025398, Movement: 0.00007027, Error:0.00007125, Res:0.19667204
+Fit Diagnostics,Iteration:  51, Fitting: 0.00026892, Smoothing: 0.00025403, Movement: 0.00006942, Error:0.00007033, Res:0.19428361
+Fit Diagnostics,Iteration:  52, Fitting: 0.00026867, Smoothing: 0.00025409, Movement: 0.00006834, Error:0.00006934, Res:0.19125344
+Fit Diagnostics,Iteration:  53, Fitting: 0.00026835, Smoothing: 0.00025412, Movement: 0.00006768, Error:0.00006848, Res:0.18940796
+Fit Diagnostics,Iteration:  54, Fitting: 0.00026832, Smoothing: 0.00025423, Movement: 0.00006698, Error:0.00006766, Res:0.18744689
+Fit Diagnostics,Iteration:  55, Fitting: 0.00026818, Smoothing: 0.00025429, Movement: 0.00006628, Error:0.00006698, Res:0.18550150
+Fit Diagnostics,Iteration:  56, Fitting: 0.00026806, Smoothing: 0.00025441, Movement: 0.00006541, Error:0.00006622, Res:0.18307333
+Fit Diagnostics,Iteration:  57, Fitting: 0.00026751, Smoothing: 0.00025445, Movement: 0.00006441, Error:0.00006537, Res:0.18025614
+Fit Diagnostics,Iteration:  58, Fitting: 0.00026753, Smoothing: 0.00025456, Movement: 0.00006374, Error:0.00006452, Res:0.17838575
+Fit Diagnostics,Iteration:  59, Fitting: 0.00026713, Smoothing: 0.00025458, Movement: 0.00006288, Error:0.00006367, Res:0.17597130
+Fit Diagnostics,Iteration:  60, Fitting: 0.00026694, Smoothing: 0.00025460, Movement: 0.00006231, Error:0.00006297, Res:0.17438274
+Fit Diagnostics,Iteration:  61, Fitting: 0.00026673, Smoothing: 0.00025463, Movement: 0.00006149, Error:0.00006223, Res:0.17210598
+Fit Diagnostics,Iteration:  62, Fitting: 0.00026663, Smoothing: 0.00025470, Movement: 0.00006092, Error:0.00006158, Res:0.17051099
+Fit Diagnostics,Iteration:  63, Fitting: 0.00026625, Smoothing: 0.00025473, Movement: 0.00006011, Error:0.00006084, Res:0.16823115
+Fit Diagnostics,Iteration:  64, Fitting: 0.00026622, Smoothing: 0.00025479, Movement: 0.00005955, Error:0.00006020, Res:0.16666527
+Fit Diagnostics,Iteration:  65, Fitting: 0.00026566, Smoothing: 0.00025473, Movement: 0.00005879, Error:0.00005948, Res:0.16453628
+Fit Diagnostics,Iteration:  66, Fitting: 0.00026564, Smoothing: 0.00025483, Movement: 0.00005828, Error:0.00005887, Res:0.16311957
+Fit Diagnostics,Iteration:  67, Fitting: 0.00026557, Smoothing: 0.00025488, Movement: 0.00005760, Error:0.00005823, Res:0.16121728
+Fit Diagnostics,Iteration:  68, Fitting: 0.00026544, Smoothing: 0.00025492, Movement: 0.00005714, Error:0.00005768, Res:0.15993238
+Fit Diagnostics,Iteration:  69, Fitting: 0.00026509, Smoothing: 0.00025491, Movement: 0.00005666, Error:0.00005714, Res:0.15857025
+Fit Diagnostics,Iteration:  70, Fitting: 0.00026487, Smoothing: 0.00025492, Movement: 0.00005608, Error:0.00005663, Res:0.15696518
+Fit Diagnostics,Iteration:  71, Fitting: 0.00026476, Smoothing: 0.00025491, Movement: 0.00005549, Error:0.00005608, Res:0.15529490
+Fit Diagnostics,Iteration:  72, Fitting: 0.00026451, Smoothing: 0.00025489, Movement: 0.00005495, Error:0.00005551, Res:0.15378695
+Fit Diagnostics,Iteration:  73, Fitting: 0.00026447, Smoothing: 0.00025488, Movement: 0.00005457, Error:0.00005500, Res:0.15272763
+Fit Diagnostics,Iteration:  74, Fitting: 0.00026433, Smoothing: 0.00025493, Movement: 0.00005416, Error:0.00005456, Res:0.15157848
+Fit Diagnostics,Iteration:  75, Fitting: 0.00026397, Smoothing: 0.00025488, Movement: 0.00005366, Error:0.00005413, Res:0.15018052
+Fit Diagnostics,Iteration:  76, Fitting: 0.00026396, Smoothing: 0.00025489, Movement: 0.00005319, Error:0.00005367, Res:0.14886568
+Fit Diagnostics,Iteration:  77, Fitting: 0.00026378, Smoothing: 0.00025488, Movement: 0.00005270, Error:0.00005318, Res:0.14749794
+Fit Diagnostics,Iteration:  78, Fitting: 0.00026335, Smoothing: 0.00025482, Movement: 0.00005209, Error:0.00005266, Res:0.14578149
+Fit Diagnostics,Iteration:  79, Fitting: 0.00026346, Smoothing: 0.00025482, Movement: 0.00005182, Error:0.00005220, Res:0.14504123
+Fit Diagnostics,Iteration:  80, Fitting: 0.00026352, Smoothing: 0.00025488, Movement: 0.00005157, Error:0.00005183, Res:0.14432559
+Fit Diagnostics,Iteration:  81, Fitting: 0.00026347, Smoothing: 0.00025491, Movement: 0.00005127, Error:0.00005155, Res:0.14349213
+Fit Diagnostics,Iteration:  82, Fitting: 0.00026336, Smoothing: 0.00025496, Movement: 0.00005081, Error:0.00005122, Res:0.14220332
+Fit Diagnostics,Iteration:  83, Fitting: 0.00026335, Smoothing: 0.00025503, Movement: 0.00005043, Error:0.00005084, Res:0.14114429
+Fit Diagnostics,Iteration:  84, Fitting: 0.00026334, Smoothing: 0.00025504, Movement: 0.00005013, Error:0.00005046, Res:0.14030047
+Fit Diagnostics,Iteration:  85, Fitting: 0.00026303, Smoothing: 0.00025506, Movement: 0.00004968, Error:0.00005008, Res:0.13903321
+Tetrahedron output.
+Tetrahedron output.
+Number of control vertices in input smap file = 40962
+Number of vertices in control mesh = 40962
+Number of target vertices in input smap file = 40962
+Number of vertices in target mesh = 40962
+  No refinement in control size of smap.
+  No refinement in target size of smap.
+Fit Diagnostics,Iteration:  86, Fitting: 0.00026328, Smoothing: 0.00025514, Movement: 0.00004939, Error:0.00004973, Res:0.13824033
+Fit Diagnostics,iteration: 86, Field Dif:52521.9652792957 
+Elapsed time in bestsurfreg.pl (10766) and children:
+649.73 sec (user) + 3.98 sec (system) = 653.71 sec (total)
