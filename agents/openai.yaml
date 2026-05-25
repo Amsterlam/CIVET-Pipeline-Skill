@@ -1,0 +1,4 @@
+interface:
+  display_name: "CIVET Pipeline"
+  short_description: "Operate CIVET projects, QC, and outputs"
+  default_prompt: "Use $civet-pipeline to inspect a CIVET output directory and recommend the next pipeline step."
